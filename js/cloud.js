@@ -151,7 +151,7 @@ const Cloud = (() => {
           <p class="muted">Use your work email. Only people on the team list can see the data.</p>
           <form class="form-grid" novalidate>
             <div class="field span-2"><label for="authEmail">Email</label><input id="authEmail" type="email" name="email" autocomplete="email" required></div>
-            <div class="field span-2"><label for="authPass">Password</label><input id="authPass" type="password" name="password" autocomplete="current-password"></div>
+            <div class="field span-2"><label for="authPass">Password</label><input id="authPass" type="password" name="password" autocomplete="current-password"><small class="help"><a href="#" data-mode="forgot">Forgot your password?</a></small></div>
             <div class="span-2 row wrap">
               <button class="btn btn-primary" type="submit">Sign in</button>
               <button class="btn" type="button" data-mode="magic">Email me a sign-in link</button>
@@ -188,6 +188,12 @@ const Cloud = (() => {
           say('Sending…');
           const { error } = await client.auth.signInWithOtp({ email, options: { emailRedirectTo: redirectUrl() } });
           say(error ? error.message : `Check ${email} for a sign-in link. You can close this tab after clicking it.`, !!error);
+        } else if (b.dataset.mode === 'forgot') {
+          if (!email) { say('Enter your email above, then click “Forgot your password?” again.', true); form.email.focus(); return; }
+          say('Sending…');
+          const { error } = await client.auth.resetPasswordForEmail(email, { redirectTo: redirectUrl() });
+          // Same answer whether or not the account exists, so this can't be used to discover who has one
+          say(error ? error.message : `If ${email} has an account, we just sent it a link to choose a new password. Check spam too.`, !!error);
         } else if (b.dataset.mode === 'signup') {
           if (!email || password.length < 8) { say('Enter your email and a password of at least 8 characters, then click “Create your account”.', true); return; }
           say('Creating account…');
@@ -198,6 +204,42 @@ const Cloud = (() => {
         }
       });
       setTimeout(() => form.email.focus(), 30);
+    });
+  }
+
+  // Opened from a password-reset email: the link already signed the person in, now they choose a password
+  function newPasswordScreen() {
+    return new Promise((resolve) => {
+      const el = document.createElement('div');
+      el.className = 'auth-screen';
+      el.innerHTML = `
+        <div class="auth-card card">
+          <div class="brand"><div class="brand-text"><strong><span class="gold-a">A</span><span class="gold-rest">etherium</span></strong><span>CRM &amp; Board</span></div></div>
+          <h1>Choose a new password</h1>
+          <p class="muted">For ${esc(user?.email || 'your account')}. At least 8 characters.</p>
+          <form class="form-grid" novalidate>
+            <div class="field span-2"><label for="newPass">New password</label><input id="newPass" type="password" name="pass" autocomplete="new-password" minlength="8" required></div>
+            <div class="field span-2"><label for="newPass2">Repeat it</label><input id="newPass2" type="password" name="pass2" autocomplete="new-password" required></div>
+            <div class="span-2"><button class="btn btn-primary" type="submit">Save password and continue</button></div>
+            <div class="auth-msg span-2" role="status"></div>
+          </form>
+        </div>`;
+      document.body.appendChild(el);
+      const form = el.querySelector('form');
+      const msg = el.querySelector('.auth-msg');
+      const say = (t, bad = false) => { msg.textContent = t; msg.classList.toggle('bad', bad); };
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (form.pass.value.length < 8) { say('Use at least 8 characters.', true); form.pass.focus(); return; }
+        if (form.pass.value !== form.pass2.value) { say('The two passwords don’t match.', true); form.pass2.focus(); return; }
+        say('Saving…');
+        const { error } = await client.auth.updateUser({ password: form.pass.value });
+        if (error) { say(error.message, true); return; }
+        el.remove();
+        UI.toast('Password updated', 'success');
+        resolve();
+      });
+      setTimeout(() => form.pass.focus(), 30);
     });
   }
 
@@ -220,13 +262,22 @@ const Cloud = (() => {
     try {
       loadingScreen('Connecting…');
       await loadScript(SUPABASE_JS);
+      // Read before the library clears the address bar
+      let recovery = /(^|[#&])type=recovery(&|$)/.test(location.hash);
+      const linkFailed = /[#&]error_description=/.test(location.hash);
       client = window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseAnonKey, {
         auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true },
       });
+      client.auth.onAuthStateChange((event) => { if (event === 'PASSWORD_RECOVERY') recovery = true; });
       const { data } = await client.auth.getSession();
       if (/access_token|error_description/.test(location.hash)) history.replaceState(null, '', `${location.pathname}#/dashboard`);
       user = data.session?.user || null;
-      let note = '';
+      let note = linkFailed || (recovery && !user) ? 'That email link is invalid or has expired. Request a new one below.' : '';
+      if (recovery && user) {
+        loadingScreen('');
+        await newPasswordScreen();
+        loadingScreen('Loading your workspace…');
+      }
       for (;;) {
         if (!user) {
           loadingScreen('');
