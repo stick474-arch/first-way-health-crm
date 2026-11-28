@@ -39,18 +39,17 @@ Last updated: **November 28, 2026**. Read together with [CLAUDE.md](CLAUDE.md). 
 
 ## Pending, in priority order
 
-1. **Brand design and company name, decided separately.** "Aetherium" is already used in Colombia.
-   - **Design first:** the presentation (Claude Design, in Felipe's claude.ai account, https://claude.ai/artifact/HjjrV8DAwUVkqZG11PVcCQ) is being reworked so the partners choose a visual direction without any name:
-     - Orbit: continuity with the current identity.
-     - Ledger: editorial and refined.
-     - Zenith: rising diagonal.
-     - Each one uses the placeholder "NOMBRE" and a symbol that doesn't depend on a letter.
-   - **Name search reopened (Nov 2026):** the partners want new candidates. The earlier options (Aethryon, Aetharis, Zenithia) are set aside. Aetharis carried a high legal risk (one letter from Aetheris).
-   - For every new candidate, check:
+1. **New name "Ethryon" and the brand design.** "Aetherium" is already used in Colombia.
+   - **Name:** the partners chose **Ethryon** (Nov 2026). It is not verified yet. Check:
      1. Exact name in RUES.
      2. Similar marks in SIC class 35 and USPTO.
      3. The .com domain.
      4. Dictation to 3 English speakers.
+     - The earlier options (Aethryon, Aetharis, Zenithia) were dropped.
+   - **Design:** the presentation (Claude Design, https://claude.ai/artifact/HjjrV8DAwUVkqZG11PVcCQ, version 22) shows three directions, all with the name Ethryon and a symbol built on the E. The partners vote for one, and may take elements from another.
+     - A · Orbit: a gold geometric E crossed by an orbit, Unbounded caps on night blue.
+     - B · Ledger: an E drawn with fine rules and a gold ledger line, serif Newsreader, a lot of white.
+     - C · Zenith: an E whose middle arm rises in gold, a brighter blue, Archivo lowercase.
    - Then **rename the app** (only after the name passes those checks):
      - `companyName` in Settings, and the HTML titles in `index.html` and `tools/sync-demo.mjs`.
      - The logo SVGs in `index.html` and `js/cloud.js` (sign-in screen), and `.gold-a`/`.gold-rest` in `js/app.js`.
