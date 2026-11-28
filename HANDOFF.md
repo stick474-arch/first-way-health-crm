@@ -39,16 +39,18 @@ Last updated: **November 28, 2026**. Read together with [CLAUDE.md](CLAUDE.md). 
 
 ## Pending, in priority order
 
-1. **Company name.** "Aetherium" is already used in Colombia.
-   - Options under vote: **Aethryon**, **Aetharis**, **Zenithia**. Presentation (Claude Design, in Felipe's claude.ai account): https://claude.ai/artifact/HjjrV8DAwUVkqZG11PVcCQ
-   - Preliminary risk, from web searches only:
-     - Aethryon: medium; close to Aetherium, and Aethrion Systems exists in another sector.
-     - Aetharis: high; one letter from Aetheris, which has consulting use and a US trademark filing.
-     - Zenithia: low against Aetherium.
-   - Next steps:
-     1. Dictation test with 3 English speakers.
-     2. The partners vote.
-     3. Check the winner in RUES, SIC class 35, the .com domain and USPTO.
+1. **Brand design and company name, decided separately.** "Aetherium" is already used in Colombia.
+   - **Design first:** the presentation (Claude Design, in Felipe's claude.ai account, https://claude.ai/artifact/HjjrV8DAwUVkqZG11PVcCQ) is being reworked so the partners choose a visual direction without any name:
+     - Orbit: continuity with the current identity.
+     - Ledger: editorial and refined.
+     - Zenith: rising diagonal.
+     - Each one uses the placeholder "NOMBRE" and a symbol that doesn't depend on a letter.
+   - **Name search reopened (Nov 2026):** the partners want new candidates. The earlier options (Aethryon, Aetharis, Zenithia) are set aside. Aetharis carried a high legal risk (one letter from Aetheris).
+   - For every new candidate, check:
+     1. Exact name in RUES.
+     2. Similar marks in SIC class 35 and USPTO.
+     3. The .com domain.
+     4. Dictation to 3 English speakers.
    - Then **rename the app** (only after the name passes those checks):
      - `companyName` in Settings, and the HTML titles in `index.html` and `tools/sync-demo.mjs`.
      - The logo SVGs in `index.html` and `js/cloud.js` (sign-in screen), and `.gold-a`/`.gold-rest` in `js/app.js`.
