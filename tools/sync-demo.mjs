@@ -15,7 +15,7 @@ await writeFile(`${root}index.html`, html);
 await writeFile(`${root}recover.html`, stamp(await readFile(`${root}recover.html`, 'utf8')));
 
 html = html
-  .replace('<title>Aetherium · CRM & Board</title>', '<title>Demo · Aetherium CRM & Board</title>')
+  .replace('<title>Ethryon · CRM & Board</title>', '<title>Demo · Ethryon CRM & Board</title>')
   .replace(/(href|src)="(css|js)\//g, '$1="../$2/')
   .replace(/ *<!-- Production entry[^\n]*-->\n/, '')
   .replace(new RegExp(`<script src="\\.\\./js/config\\.js\\?v=${version}"></script>`),

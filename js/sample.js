@@ -1,4 +1,4 @@
-/* Aetherium CRM — realistic sample data, dated relative to today so it never looks stale. */
+/* Ethryon CRM — realistic sample data, dated relative to today so it never looks stale. */
 const Sample = (() => {
   function build(yourName) {
     const d = Store.defaults();
@@ -14,8 +14,8 @@ const Sample = (() => {
 
     // Team
     const me = mk('users', { name: yourName || 'You', email: '', role: 'Founder & CEO' });
-    const jordan = mk('users', { name: 'Jordan Ellis', email: 'jordan@aetherium.com', role: 'Business Development' });
-    const taylor = mk('users', { name: 'Taylor Brooks', email: 'taylor@aetherium.com', role: 'Operations' });
+    const jordan = mk('users', { name: 'Jordan Ellis', email: 'jordan@ethryon.com', role: 'Business Development' });
+    const taylor = mk('users', { name: 'Taylor Brooks', email: 'taylor@ethryon.com', role: 'Operations' });
     d.settings.currentUserId = me.id;
     d.settings.committees = ['Audit & Finance', 'Compensation', 'Governance & Nominating', 'Clinical Quality'];
 
@@ -58,7 +58,7 @@ const Sample = (() => {
     const board = (role, committees, termStart, termEnd, extra = {}) => ({ role, committees, termStart, termEnd, voting: true, independent: false, coi: '', ...extra });
     const dana = con('Dana', 'Whitfield', 'Retired hospital COO', '', 'Board Member', { priority: 'A', source: 'Board introduction', tags: [tg['Clinical']],
       board: board('Chair', ['Governance & Nominating'], day(-400), day(700), { independent: true }) });
-    const marcus = con('Marcus', 'Lee', 'Co-founder & COO, Aetherium', '', 'Board Member', { priority: 'A', source: 'Other',
+    const marcus = con('Marcus', 'Lee', 'Co-founder & COO, Ethryon', '', 'Board Member', { priority: 'A', source: 'Other',
       board: board('Secretary', [], day(-400), day(700)) });
     const priya = con('Priya', 'Raman', 'CFO, regional health system', '', 'Board Member', { priority: 'A', source: 'Board introduction', tags: [tg['Finance']],
       board: board('Treasurer', ['Audit & Finance', 'Compensation'], day(-700), day(55), { independent: true, coi: `${day(-200)}: Disclosed advisory role at a regional payer; recuses from payer contract votes.` }) });
@@ -253,7 +253,7 @@ const Sample = (() => {
     d.settings.ops = { kits: { Agent: [subCc.id, subGw.id, subSec.id], 'Team lead': [subCc.id, subGw.id, subSec.id, subPw.id], 'QA analyst': [subGw.id, subSec.id, subQa.id], Supervisor: [subGw.id, subSec.id, subPw.id], Trainer: [subGw.id, subSec.id] } };
     const opBw = mk('operations', { name: 'Brightwater · patient line', orgId: bright.id, status: 'Live', ownerId: taylor.id, startDate: day(-60), plannedAgents: 6, ratePerAgent: 1150, currency: 'USD', hours: 'Mon–Fri 7am–7pm CT', requiredLicenses: [], slaAnswer: '80% in 30 s', slaAht: '6 min', slaCsat: 'CSAT ≥ 90%', notes: 'Second location adds 2 agents next month.' }, -60);
     const opNs = mk('operations', { name: 'Northside · benefits helpdesk (pilot)', orgId: north.id, status: 'Ramp-up', ownerId: jordan.id, startDate: day(14), plannedAgents: 3, ratePerAgent: 1050, currency: 'USD', requiredLicenses: [subPw.id], slaAnswer: '90% in 60 s' }, -10);
-    const ag = (name, extra) => mk('agents', { name, email: `${name.split(' ')[0].toLowerCase()}@aetherium.example`, role: 'Agent', status: 'Active', shift: 'Morning', location: 'Remote', employment: 'Employee', languages: 'Spanish, English B2', monthlyCost: 2600000, currency: 'COP', startDate: day(-55), licenses: [subCc.id, subGw.id, subSec.id], ...extra }, -50);
+    const ag = (name, extra) => mk('agents', { name, email: `${name.split(' ')[0].toLowerCase()}@ethryon.example`, role: 'Agent', status: 'Active', shift: 'Morning', location: 'Remote', employment: 'Employee', languages: 'Spanish, English B2', monthlyCost: 2600000, currency: 'COP', startDate: day(-55), licenses: [subCc.id, subGw.id, subSec.id], ...extra }, -50);
     ag('Valentina Ríos', { operationId: opBw.id, role: 'Team lead', monthlyCost: 3400000, licenses: [subCc.id, subGw.id, subSec.id, subPw.id], languages: 'Spanish, English C1' });
     ag('Andrés Molina', { operationId: opBw.id });
     ag('Camila Herrera', { operationId: opBw.id, shift: 'Afternoon' });

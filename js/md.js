@@ -1,4 +1,4 @@
-/* Aetherium — a small, safe Markdown renderer for documents: headings, paragraphs, lists, checklists
+/* Ethryon — a small, safe Markdown renderer for documents: headings, paragraphs, lists, checklists
    (clickable), tables, quotes, rules, **bold**, *italic*, `code` and https links. Text is escaped first. */
 const Md = (() => {
   const esc = U.esc;

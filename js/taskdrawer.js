@@ -1,4 +1,4 @@
-/* Aetherium — task panel (Asana-style): opens on the right, every change saves as you go. */
+/* Ethryon — task panel (Asana-style): opens on the right, every change saves as you go. */
 const TaskDrawer = (() => {
   const S = Store;
   const esc = U.esc;

@@ -1,4 +1,4 @@
-/* Aetherium CRM — data model, persistence (browser localStorage) and derived queries. */
+/* Ethryon CRM — data model, persistence (browser localStorage) and derived queries. */
 const Store = (() => {
   // The demo page keeps its own storage so demo data never mixes with the real workspace.
   const NS = (window.FWH_CONFIG || {}).demo ? 'fwh-demo' : 'fwh-crm';
@@ -76,7 +76,7 @@ const Store = (() => {
     'Appoint the Secretary of the Board',
     'Adopt a quarterly meeting cadence and a simple-majority quorum',
     'Adopt a conflict-of-interest disclosure policy for directors',
-    'Designate the Aetherium workspace as the official record of minutes and resolutions',
+    'Designate the Ethryon workspace as the official record of minutes and resolutions',
   ];
   const MEETING_STATUS = ['Scheduled', 'Held', 'Minutes approved', 'Cancelled'];
   const AGENDA_KINDS = ['Information', 'Discussion', 'Decision'];
@@ -165,7 +165,7 @@ const Store = (() => {
   const defaults = () => ({
     version: 1,
     settings: {
-      companyName: 'Aetherium',
+      companyName: 'Ethryon',
       currentUserId: '',
       sources: ['Referral', 'Website', 'LinkedIn', 'Event / conference', 'Cold outreach', 'Partner', 'Board introduction', 'Other'],
       industries: ['Primary care clinic', 'Specialty practice', 'Hospital / health system', 'Employer (wellness benefits)',
@@ -194,7 +194,7 @@ const Store = (() => {
     ['email', 'notify', 'finance', 'ops'].forEach((k) => { out.settings[k] = { ...base.settings[k], ...((d.settings || {})[k] || {}) }; });
     if (!Array.isArray(out.settings.channels)) out.settings.channels = [];
     COLLECTIONS.forEach((c) => { if (!Array.isArray(out[c])) out[c] = []; });
-    if (out.settings.companyName === 'First Way Health') out.settings.companyName = 'Aetherium';
+    if (['First Way Health', 'Aetherium'].includes(out.settings.companyName)) out.settings.companyName = 'Ethryon';
     out.version = 1;
     return out;
   }
@@ -453,7 +453,7 @@ const Store = (() => {
   function importJSON(text) {
     const parsed = JSON.parse(text);
     const d = parsed && parsed.data ? parsed.data : parsed;
-    if (!d || !Array.isArray(d.contacts) || !d.settings) throw new Error('This file is not a Aetherium backup.');
+    if (!d || !Array.isArray(d.contacts) || !d.settings) throw new Error('This file is not an Ethryon backup.');
     replaceAll(d);
   }
 
@@ -518,7 +518,7 @@ const Store = (() => {
   function mergeJSON(text) {
     const parsed = JSON.parse(text);
     const d = parsed && parsed.data ? parsed.data : parsed;
-    if (!d || typeof d !== 'object') throw new Error('This file is not an Aetherium backup.');
+    if (!d || typeof d !== 'object') throw new Error('This file is not an Ethryon backup.');
     const lower = (s) => (s || '').toLowerCase();
     const empty = (v) => v === undefined || v === null || v === '' || (Array.isArray(v) && !v.length);
     const idMap = {};

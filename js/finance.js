@@ -1,4 +1,4 @@
-/* Aetherium — corporate finance engine: currencies, balances, P&L, burn, runway, subscriptions,
+/* Ethryon — corporate finance engine: currencies, balances, P&L, burn, runway, subscriptions,
    budget vs actual and the cap table. Follows a lean startup model: one cash ledger, a small chart
    of accounts mapped to P&L lines, financing kept outside the P&L, everything reported in a base currency. */
 const Fin = (() => {

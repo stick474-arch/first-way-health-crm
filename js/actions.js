@@ -1,4 +1,4 @@
-/* Aetherium CRM — create/edit flows shared by every view (contacts, orgs, deals, activities, tasks, board). */
+/* Ethryon CRM — create/edit flows shared by every view (contacts, orgs, deals, activities, tasks, board). */
 const Actions = (() => {
   const S = Store;
   const go = (hash) => { location.hash = hash; };
@@ -70,7 +70,7 @@ const Actions = (() => {
         { name: 'lastName', label: 'Last name' },
         { name: 'email', label: 'Email', type: 'email', help: 'Use the same email they sign in with.' },
         { name: 'phone', label: 'Phone', type: 'tel' },
-        { name: 'title', label: 'What they do', placeholder: 'e.g. Co-founder & CEO, Aetherium', span: 2 },
+        { name: 'title', label: 'What they do', placeholder: 'e.g. Co-founder & CEO, Ethryon', span: 2 },
         { type: 'section', label: 'Seat on the board' },
         { name: 'type', label: 'Seat', type: 'select', options: [{ value: 'Board Member', label: 'Director (votes)' }, { value: 'Advisor', label: 'Advisor (does not vote)' }] },
         { name: 'board_role', label: 'Role', type: 'select', options: S.BOARD_ROLES },
@@ -192,7 +192,7 @@ const Actions = (() => {
         { name: 'size', label: 'Size (employees)', type: 'select', options: S.ORG_SIZES, empty: '— Unknown —' },
         { name: 'website', label: 'Website' },
         { name: 'owners', label: 'Owners', type: 'chips', options: UI.opts.users(), span: 2, emptyText: 'Add team members in Settings first.', help: 'One or more people responsible for this relationship.' },
-        { name: 'logoUrl', label: 'Logo image URL (optional)', span: 2, placeholder: 'https://…/logo.png', help: 'Your Main company uses the Aetherium mark unless you set one.' },
+        { name: 'logoUrl', label: 'Logo image URL (optional)', span: 2, placeholder: 'https://…/logo.png', help: 'Your Main company uses the Ethryon mark unless you set one.' },
         { name: 'phone', label: 'Main phone', type: 'tel' },
         { name: 'address', label: 'City / address' },
         { name: 'tags', label: 'Tags', type: 'chips', options: UI.opts.tags(), span: 2, emptyText: 'No tags yet. Create them in Settings → Tags.' },
@@ -569,7 +569,7 @@ const Actions = (() => {
     const meeting = S.get('meetings', ds.meeting);
     const me = S.currentUser()?.name || '';
     const ctx = {
-      me, company: S.settings.companyName || 'Aetherium', first: contact?.firstName?.split(' ')[0] || '',
+      me, company: S.settings.companyName || 'Ethryon', first: contact?.firstName?.split(' ')[0] || '',
       org: contact ? S.orgName(contact.orgId) : '', meeting,
     };
     const templates = emailTemplates(ctx);

@@ -1,4 +1,4 @@
-/* Aetherium — personal notes (Google Keep style). Private to each person: in the cloud they live in
+/* Ethryon — personal notes (Google Keep style). Private to each person: in the cloud they live in
    crm_notes (supabase/upgrade-02.sql), readable only by their owner and the teammates they share with.
    In demo/local mode, or until the upgrade is run, they stay in this browser. */
 const Notes = (() => {

@@ -376,7 +376,7 @@ Views.ops = (() => {
       { label: 'Start', get: (a) => a.startDate }, { label: 'End', get: (a) => a.endDate }, { label: 'Licenses', get: (a) => (a.licenses || []).map(subName).join('; ') },
       { label: 'Missing licenses', get: (a) => missing(a).map(subName).join('; ') }, { label: `License cost / month (${Fin.base()})`, get: (a) => Math.round(licenseCost(a)) },
     ];
-    U.download(`aetherium-agents-${U.today()}.csv`, U.toCSV(S.all('agents'), cols), 'text/csv');
+    U.download(`ethryon-agents-${U.today()}.csv`, U.toCSV(S.all('agents'), cols), 'text/csv');
   }
   // The license plan per role and per operation, split by need — ready for the board presentation
   function exportLicensePlan() {
@@ -384,7 +384,7 @@ Views.ops = (() => {
     S.AGENT_ROLES.forEach((role) => kitOf(role).forEach((id) => { const s = S.get('subscriptions', id); if (s) rows.push({ scope: `Role: ${role}`, s }); }));
     S.all('operations').forEach((o) => (o.requiredLicenses || []).forEach((id) => { const s = S.get('subscriptions', id); if (s) rows.push({ scope: `Operation: ${o.name}`, s }); }));
     const sorted = U.sortBy(rows, (r) => `${r.scope}${NEED_ORDER[r.s.need || 'Business need']}${r.s.name}`);
-    U.download(`aetherium-license-plan-${U.today()}.csv`, U.toCSV(sorted, [
+    U.download(`ethryon-license-plan-${U.today()}.csv`, U.toCSV(sorted, [
       { label: 'Scope', get: (r) => r.scope }, { label: 'Need', get: (r) => r.s.need || 'Business need' }, { label: 'License', get: (r) => r.s.name },
       { label: 'Vendor', get: (r) => S.orgName(r.s.orgId) }, { label: 'Billing', get: (r) => r.s.cadence }, { label: 'Price', get: (r) => r.s.amount }, { label: 'Currency', get: (r) => r.s.currency },
       { label: `Per person / month (${Fin.base()})`, get: (r) => Math.round(seatCost(r.s)) }, { label: 'Seats bought', get: (r) => seats(r.s).bought ?? 'shared' }, { label: 'In use', get: (r) => seats(r.s).used },

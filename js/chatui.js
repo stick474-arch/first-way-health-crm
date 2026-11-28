@@ -1,4 +1,4 @@
-/* Aetherium — chat UI kit (Slack-style) shared by the Team chat page and the docked chat:
+/* Ethryon — chat UI kit (Slack-style) shared by the Team chat page and the docked chat:
    message rendering with formatting, record references ([[type:id|Label]]) and @mentions, reactions,
    threads, polls, the hover toolbar, the composer (formatting bar, @ / : autocomplete, slash commands). */
 const ChatUI = (() => {
@@ -257,7 +257,7 @@ const ChatUI = (() => {
       }
       case 'remind': remindDialog(a, ctx); return false;
       case 'huddle': {
-        const room = `Aetherium-${(Chat.channelInfo(ctx.channel)?.name || 'dm').replace(/[^a-z0-9]/gi, '')}-${Math.random().toString(36).slice(2, 8)}`;
+        const room = `Ethryon-${(Chat.channelInfo(ctx.channel)?.name || 'dm').replace(/[^a-z0-9]/gi, '')}-${Math.random().toString(36).slice(2, 8)}`;
         const url = `https://meet.jit.si/${room}`;
         window.open(url, '_blank', 'noopener');
         return { text: `🎧 started a huddle${a ? `: ${a}` : ''} — join here: ${url}` };

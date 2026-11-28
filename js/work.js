@@ -1,4 +1,4 @@
-/* Aetherium — work management helpers (Asana-style): who "me" is, projects and sections,
+/* Ethryon — work management helpers (Asana-style): who "me" is, projects and sections,
    assignment and comment notifications by email, and the inbox. */
 const Work = (() => {
   const S = Store;
@@ -57,7 +57,7 @@ const Work = (() => {
     if (myIds().has(t.ownerId) || S.settings.notify?.assign === false) return;
     const name = S.nameOf(t.ownerId);
     notify([t.ownerId], `Assigned to you: ${t.title}`,
-      `Hi ${name.split(' ')[0]},\n\n${me?.name || 'A teammate'} assigned you a task in ${S.settings.companyName || 'Aetherium'}.\n\n${taskSummary(t)}\n\nOpen your tasks: ${Mailer.taskLink()}`, name);
+      `Hi ${name.split(' ')[0]},\n\n${me?.name || 'A teammate'} assigned you a task in ${S.settings.companyName || 'Ethryon'}.\n\n${taskSummary(t)}\n\nOpen your tasks: ${Mailer.taskLink()}`, name);
   }
 
   function commented(t, comment) {

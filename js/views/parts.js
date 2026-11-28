@@ -1,4 +1,4 @@
-/* Aetherium CRM — pieces of markup reused by several pages. */
+/* Ethryon CRM — pieces of markup reused by several pages. */
 const Parts = (() => {
   const S = Store;
   const esc = U.esc;

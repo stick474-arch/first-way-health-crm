@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Recover data · Aetherium</title>
-<link rel="stylesheet" href="css/app.css?v=202611042241">
+<title>Recover data · Ethryon</title>
+<link rel="stylesheet" href="css/app.css?v=202611281129">
 <style>
   body { background: var(--bg); }
   .wrap { max-width: 860px; margin: 0 auto; padding: 32px max(16px, env(safe-area-inset-left, 0px)) 64px; }
@@ -102,7 +102,7 @@
     var file = JSON.stringify({ app: 'first-way-health-crm', kind: 'people-recovery', exportedAt: new Date().toISOString(), data: data }, null, 2);
     var a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([file], { type: 'application/json' }));
-    a.download = 'aetherium-recovered-people-' + new Date().toISOString().slice(0, 10) + '.json';
+    a.download = 'ethryon-recovered-people-' + new Date().toISOString().slice(0, 10) + '.json';
     document.body.appendChild(a); a.click();
     setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
     sum.textContent = 'Downloaded ' + sel.length + ' people' + (related ? ' with their related records' : '') + '. Next: production → Settings → Data → Add from file.';

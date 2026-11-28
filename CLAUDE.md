@@ -1,4 +1,4 @@
-# Aetherium · CRM & Board — instructions for Claude
+# Ethryon · CRM & Board — instructions for Claude
 
 Read this file and [HANDOFF.md](HANDOFF.md) before doing anything. HANDOFF.md holds the current status, decisions and pending work.
 
@@ -71,7 +71,7 @@ js/finance.js         Finance calculations (cash, burn, runway, P&L, licenses)
 js/md.js              Markdown for committee documents (tables, clickable checklists)
 js/mailer.js          Email: opens Gmail/Outlook, or sends through EmailJS if configured
 supabase/*.sql        schema.sql, chat.sql, then upgrade-01, -02, -03 in order
-brand/                Brand guidelines (HTML + PDF) of the current Aetherium identity
+brand/                Brand guidelines (HTML + PDF) of the OLD Aetherium identity; the app now uses Ethryon · Tridente (see css/app.css tokens and UI.brandMark)
 tools/serve.mjs       Local server (port 5173)
 tools/sync-demo.mjs   Version stamps + demo generation (run before each commit)
 ```

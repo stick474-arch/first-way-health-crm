@@ -1,4 +1,4 @@
-/* Aetherium CRM — optional Supabase backend: sign-in, team allowlist, record sync and realtime. */
+/* Ethryon CRM — optional Supabase backend: sign-in, team allowlist, record sync and realtime. */
 const Cloud = (() => {
   const SUPABASE_JS = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.2/dist/umd/supabase.js';
   const TABLE = 'crm_records';
@@ -145,8 +145,8 @@ const Cloud = (() => {
       el.className = 'auth-screen';
       el.innerHTML = `
         <div class="auth-card card">
-          <div class="brand"><div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 240 240" aria-hidden="true"><defs><linearGradient id="authStar" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9a5a18"/><stop offset="0.35" stop-color="#ff9900"/><stop offset="0.55" stop-color="#ffc266"/><stop offset="1" stop-color="#7a4512"/></linearGradient><clipPath id="authStarC"><rect width="240" height="240" rx="54"/></clipPath></defs><rect width="240" height="240" rx="54" fill="#0e1b3d"/><g clip-path="url(#authStarC)"><path d="M120 120 L120 14 L106 106 Z M120 120 L226 120 L134 106 Z M120 120 L120 226 L106 134 Z M120 120 L14 120 L106 134 Z" fill="#22345a"/><path d="M120 120 L120 14 L134 106 Z M120 120 L226 120 L134 134 Z M120 120 L120 226 L134 134 Z M120 120 L14 120 L106 106 Z" fill="#16264d"/><path d="M24.9 173.7 A98 26 -14 0 1 215.1 126.3" fill="none" stroke="#4fb8c6" stroke-width="6" opacity="0.4"/><path d="M120 40 L188 206 L162 206 L120 98 L78 206 L52 206 Z" fill="url(#authStar)"/><circle cx="120" cy="40" r="14" fill="#0e1b3d"/><path d="M120 12 Q122.4 37.6 140 40 Q122.4 42.4 120 68 Q117.6 42.4 100 40 Q117.6 37.6 120 12 Z" fill="#ffffff"/><path d="M215.1 126.3 A98 26 -14 0 1 24.9 173.7" fill="none" stroke="#6ccad6" stroke-width="10" stroke-linecap="round"/><circle cx="40.8" cy="183.1" r="9" fill="#ff9900"/></g></svg></div>
-            <div class="brand-text"><strong><span class="gold-a">A</span><span class="gold-rest">etherium</span></strong><span>CRM &amp; Board</span></div></div>
+          <div class="brand"><div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" rx="27" fill="#081B2E"/><g transform="translate(9 9) scale(.85)"><path d="M30 16 L43 16 L43 104 L30 104 Z M43 18 L90 18 L106 24.5 L90 31 L43 31 Z M43 89 L90 89 L106 95.5 L90 102 L43 102 Z" fill="#E8EEF0"/><path d="M4 54 L94 54 L114 60 L94 66 L4 66 Z" fill="#C9A55C"/></g></svg></div>
+            <div class="brand-text"><strong><span class="wordmark">Ethryon</span></strong><span>CRM &amp; Board</span></div></div>
           <h1>Sign in</h1>
           <p class="muted">Use your work email. Only people on the team list can see the data.</p>
           <form class="form-grid" novalidate>
@@ -214,7 +214,7 @@ const Cloud = (() => {
       el.className = 'auth-screen';
       el.innerHTML = `
         <div class="auth-card card">
-          <div class="brand"><div class="brand-text"><strong><span class="gold-a">A</span><span class="gold-rest">etherium</span></strong><span>CRM &amp; Board</span></div></div>
+          <div class="brand"><div class="brand-text"><strong><span class="wordmark">Ethryon</span></strong><span>CRM &amp; Board</span></div></div>
           <h1>Choose a new password</h1>
           <p class="muted">For ${esc(user?.email || 'your account')}. At least 8 characters.</p>
           <form class="form-grid" novalidate>
@@ -323,7 +323,7 @@ const Cloud = (() => {
   function downloadBrowserData() {
     const b = browserData();
     if (!b) { UI.toast('Nothing is saved in this browser', 'info'); return; }
-    U.download(`aetherium-browser-data-${U.today()}.json`, JSON.stringify({ app: 'first-way-health-crm', exportedAt: new Date().toISOString(), data: b.data }, null, 2), 'application/json');
+    U.download(`ethryon-browser-data-${U.today()}.json`, JSON.stringify({ app: 'first-way-health-crm', exportedAt: new Date().toISOString(), data: b.data }, null, 2), 'application/json');
     UI.toast('Downloaded. Once the cloud works, an admin restores it in Settings → Data.', 'success', { duration: 7000 });
   }
 
@@ -333,7 +333,7 @@ const Cloud = (() => {
     el.className = 'auth-screen';
     el.innerHTML = `
       <div class="auth-card card">
-        <div class="brand"><div class="brand-text"><strong><span class="gold-a">A</span><span class="gold-rest">etherium</span></strong><span>CRM &amp; Board</span></div></div>
+        <div class="brand"><div class="brand-text"><strong><span class="wordmark">Ethryon</span></strong><span>CRM &amp; Board</span></div></div>
         <h1>Can't open the team workspace</h1>
         <p class="muted">${esc(reason)}</p>
         <p class="muted small">Nothing was loaded from this browser, so no demo or old data is mixed in. Fix the issue and try again.</p>

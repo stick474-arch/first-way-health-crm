@@ -1,4 +1,4 @@
-/* Aetherium — docked chat: a tab at the bottom of every page that opens into a small window.
+/* Ethryon — docked chat: a tab at the bottom of every page that opens into a small window.
    Opening a tagged record from the chat moves the conversation here so you keep talking while you work. */
 const ChatDock = (() => {
   const esc = U.esc;

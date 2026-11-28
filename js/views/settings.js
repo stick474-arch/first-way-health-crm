@@ -171,7 +171,7 @@ Views.settings = (() => {
         await loadMembers();
         return;
       }
-      if (t.dataset.setting) { S.setSettings({ [t.dataset.setting]: t.value.trim() || 'Aetherium' }); UI.toast('Saved', 'success'); }
+      if (t.dataset.setting) { S.setSettings({ [t.dataset.setting]: t.value.trim() || 'Ethryon' }); UI.toast('Saved', 'success'); }
       else if (t.dataset.me !== undefined) { S.setMe(t.value); if (S.mode !== 'cloud') S.setSettings({ currentUserId: t.value }); else App.rerender(); UI.toast('Saved', 'success'); }
       else if (t.dataset.cadence) { S.setSettings({ cadence: { ...S.settings.cadence, [t.dataset.cadence]: Math.max(0, Number(t.value) || 0) } }, { silent: true }); UI.toast(`Cadence for ${t.dataset.cadence} saved`, 'success'); }
       else if (t.id === 'mergeFile' && t.files[0]) {
@@ -288,9 +288,9 @@ Views.settings = (() => {
         if (!board.length) { UI.toast('No board member has an email yet', 'error'); return; }
         const me = S.currentUser()?.name || 'The team';
         const when = new Date().toLocaleString('en-US', { dateStyle: 'full', timeStyle: 'short' });
-        const body = `Hello board,\n\nThis is a test email from the ${S.settings.companyName || 'Aetherium'} CRM & Board workspace, sent by ${me} on ${when}.\n\nRecipients: ${board.map((c) => `${S.contactName(c)} <${c.email}>`).join(', ')}.\n\nIf you received it, board emails work. Please reply to confirm.\n\nWorkspace: ${Mailer.APP_URL}`;
+        const body = `Hello board,\n\nThis is a test email from the ${S.settings.companyName || 'Ethryon'} CRM & Board workspace, sent by ${me} on ${when}.\n\nRecipients: ${board.map((c) => `${S.contactName(c)} <${c.email}>`).join(', ')}.\n\nIf you received it, board emails work. Please reply to confirm.\n\nWorkspace: ${Mailer.APP_URL}`;
         try {
-          await Mailer.deliver({ to: board.map((c) => c.email).join(', '), subject: `Test · ${S.settings.companyName || 'Aetherium'} board email`, body });
+          await Mailer.deliver({ to: board.map((c) => c.email).join(', '), subject: `Test · ${S.settings.companyName || 'Ethryon'} board email`, body });
           if (Cloud.canWrite) S.upsert('activities', { type: 'Email', date: U.now(), subject: 'Test email to the board', notes: body, contactIds: board.map((c) => c.id), orgId: S.mainOrg()?.id || '', dealId: '', meetingId: '', ownerId: S.currentUser()?.id || '' });
           if (!Mailer.configured()) UI.toast('Opened in your mail with all board members. Press send there.', 'info', { duration: 7000 });
         } catch (err) { UI.toast(`Test email failed: ${err.message}`, 'error', { duration: 9000 }); }

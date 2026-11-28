@@ -266,7 +266,7 @@ Views.chat = (() => {
       chatMute: () => UI.toast(Chat.toggleMute(channel) ? 'Muted: no badges or notifications' : 'Unmuted', 'info'),
       chatJump: (ds) => { location.hash = `#/chat/${encodeURIComponent(ds.ch)}/${ds.id}`; },
       chatHuddle: async () => {
-        const room = `Aetherium-${(Chat.channelInfo(channel)?.name || 'dm').replace(/[^a-z0-9]/gi, '')}-${Math.random().toString(36).slice(2, 8)}`;
+        const room = `Ethryon-${(Chat.channelInfo(channel)?.name || 'dm').replace(/[^a-z0-9]/gi, '')}-${Math.random().toString(36).slice(2, 8)}`;
         const url = `https://meet.jit.si/${room}`;
         window.open(url, '_blank', 'noopener');
         if (await Chat.send(channel, `🎧 started a huddle — join here: ${url}`)) UI.toast('Huddle opened in a new tab; the link is in the conversation', 'success');

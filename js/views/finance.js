@@ -533,7 +533,7 @@ Views.finance = (() => {
   // ---- Exports -----------------------------------------------------------------------------
   function exportTransactions() {
     const rows = filtered();
-    U.download(`aetherium-transactions-${U.today()}.csv`, U.toCSV(rows, [
+    U.download(`ethryon-transactions-${U.today()}.csv`, U.toCSV(rows, [
       { label: 'Date', get: (t) => t.date }, { label: 'Description', get: (t) => t.description },
       { label: 'Type', get: (t) => (t.kind === 'transfer' ? 'Transfer' : Fin.group(Fin.cat(t.category)?.group)?.label || '') },
       { label: 'Category', get: (t) => (t.kind === 'transfer' ? '' : catName(t.category)) },
@@ -547,7 +547,7 @@ Views.finance = (() => {
   }
   function exportSubscriptions() {
     const agents = Fin.agentCount();
-    U.download(`aetherium-licenses-${U.today()}.csv`, U.toCSV(U.sortBy(S.all('subscriptions'), (s) => `${NEEDS.indexOf(s.need || 'Business need')}${s.name}`), [
+    U.download(`ethryon-licenses-${U.today()}.csv`, U.toCSV(U.sortBy(S.all('subscriptions'), (s) => `${NEEDS.indexOf(s.need || 'Business need')}${s.name}`), [
       { label: 'Need', get: (s) => s.need || 'Business need' }, { label: 'Name', get: (s) => s.name }, { label: 'Vendor', get: (s) => S.orgName(s.orgId) },
       { label: 'Category', get: (s) => catName(s.category) }, { label: 'Billing', get: (s) => s.cadence }, { label: 'Seats', get: (s) => (s.cadence === 'Per seat / month' ? s.seats || 1 : '') },
       { label: 'Price', get: (s) => s.amount }, { label: 'Currency', get: (s) => s.currency }, { label: `Monthly (${Fin.base()})`, get: (s) => Math.round(Fin.subMonthly(s)) },
@@ -560,7 +560,7 @@ Views.finance = (() => {
     const lines = [['Revenue', (r) => r.revenue], ['Cost of revenue', (r) => r.cogs], ['Gross profit', (r) => r.revenue - r.cogs], ['Operating expenses', (r) => r.opex], ['Net income', (r) => r.net], ['Financing in', (r) => r.financingIn], ['Financing out', (r) => r.financingOut],
       ...S.FIN_CATEGORIES.filter((c) => c.group !== 'financing').map((c) => [`  ${c.name}`, (r) => r.byCategory[c.id] || 0])];
     const data = months.map(Fin.pl);
-    U.download(`aetherium-pl-${U.today()}.csv`, U.toCSV(lines, [{ label: `Line (${Fin.base()})`, get: (l) => l[0] }, ...months.map((m, i) => ({ label: Fin.monthLabel(m), get: (l) => Math.round(l[1](data[i])) }))]), 'text/csv');
+    U.download(`ethryon-pl-${U.today()}.csv`, U.toCSV(lines, [{ label: `Line (${Fin.base()})`, get: (l) => l[0] }, ...months.map((m, i) => ({ label: Fin.monthLabel(m), get: (l) => Math.round(l[1](data[i])) }))]), 'text/csv');
   }
 
   return {

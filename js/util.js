@@ -1,4 +1,4 @@
-/* Aetherium CRM — small shared helpers (no dependencies). */
+/* Ethryon CRM — small shared helpers (no dependencies). */
 const Views = {}; // each file in js/views registers one page here
 
 const U = (() => {

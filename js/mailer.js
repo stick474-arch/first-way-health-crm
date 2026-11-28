@@ -1,4 +1,4 @@
-/* Aetherium — email delivery.
+/* Ethryon — email delivery.
    Without setup: opens the message ready to send in Gmail / Outlook / the mail app.
    With EmailJS (free, sends from your own Gmail, no domain needed): sends directly from the app.
    EmailJS keys live in the workspace settings (Settings → Email); the public key is designed to be public. */
@@ -21,7 +21,7 @@ const Mailer = (() => {
         user_id: cfg().publicKey,
         template_params: {
           to_email: to, subject, message: body,
-          from_name: `${me?.name || 'Aetherium'} · ${Store.settings.companyName || 'Aetherium'}`,
+          from_name: `${me?.name || 'Ethryon'} · ${Store.settings.companyName || 'Ethryon'}`,
           reply_to: me?.email || Cloud.user?.email || '',
           app_url: APP_URL,
         },
