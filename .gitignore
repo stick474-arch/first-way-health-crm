@@ -4,3 +4,4 @@ node_modules/
 Thumbs.db
 *.log
 first-way-health-backup-*.json
+aetherium-*.json
