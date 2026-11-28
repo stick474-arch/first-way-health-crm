@@ -46,10 +46,13 @@ Last updated: **November 28, 2026**. Read together with [CLAUDE.md](CLAUDE.md). 
      3. The .com domain.
      4. Dictation to 3 English speakers.
      - The earlier options (Aethryon, Aetharis, Zenithia) were dropped.
-   - **Design:** the presentation (Claude Design, https://claude.ai/artifact/HjjrV8DAwUVkqZG11PVcCQ, version 22) shows three directions, all with the name Ethryon and a symbol built on the E. The partners vote for one, and may take elements from another.
-     - A · Orbit: a gold geometric E crossed by an orbit, Unbounded caps on night blue.
+   - **Design:** four directions, all with the name Ethryon and a symbol built on the E.
+     - A · Orbit: a gold geometric E whose middle line is a full orbit (ellipse + small planet), Unbounded caps on night blue.
      - B · Ledger: an E drawn with fine rules and a gold ledger line, serif Newsreader, a lot of white.
      - C · Zenith: an E whose middle arm rises in gold, a brighter blue, Archivo lowercase.
+     - D · Trident: the E as a horizontal trident (three points, a gold shaft through the middle), deep-sea blues, Barlow Condensed caps.
+   - **Presentation:** Claude Design, https://claude.ai/artifact/HjjrV8DAwUVkqZG11PVcCQ. The live version 22 still shows A–C. A 21-slide version with the orbit A and the trident D is ready but not published yet (it needs Felipe's OK, because the deck is shared by link).
+   - **Vote:** https://claude.ai/artifact/Uyjw9h4oLri59wazJyXm5B. Each partner scores the 4 designs from 1 to 5 on the 6 criteria of the comparison slide and sends the vote. The highest total wins; on a tie, the favourite of more partners wins. Votes save only for people with **edit** access, so Felipe shares it from Share with edit rights.
    - Then **rename the app** (only after the name passes those checks):
      - `companyName` in Settings, and the HTML titles in `index.html` and `tools/sync-demo.mjs`.
      - The logo SVGs in `index.html` and `js/cloud.js` (sign-in screen), and `.gold-a`/`.gold-rest` in `js/app.js`.
