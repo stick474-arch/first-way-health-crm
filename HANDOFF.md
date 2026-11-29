@@ -69,7 +69,7 @@ Last updated: **November 29, 2026**. Read together with [CLAUDE.md](CLAUDE.md). 
      - The project "Company launch · ready to invoice in 30 days" with 19 tasks.
      - The Administrative Committee with the guide, and a `#resources` channel.
      - English roles for the 3 partners, and the tools task reassigned to Diego.
-4. **Check the Nov 28–29 meetings import in production.** Felipe imports `Downloadsthryon-meetings-2026-11-28-29.json` (Settings → Data → Add from file). Expected: 2 held meetings + the Tuesday Dec 1 review, resolutions R-2026-013 to 026, the projects "Shareholders' agreement · consolidated company" and "Business case · product and pricing" with 26 tasks, and the Nov 29 roles. Open questions noted in the tasks: who the lawyer is ("Eli"), which law "Ley 13" means, and the AI/hybrid service plans vs. AI for internal use only.
+4. **Check the Nov 28–29 meetings import in production.** Felipe imports `Downloads\ethryon-meetings-2026-11-28-29.json` (Settings → Data → Add from file). Expected: 2 held meetings + the Tuesday Dec 1 review, resolutions R-2026-013 to 026, the projects "Shareholders' agreement · consolidated company" and "Business case · product and pricing" with 26 tasks, and the Nov 29 roles. Open questions noted in the tasks: who the lawyer is ("Eli"), which law "Ley 13" means, and the AI/hybrid service plans vs. AI for internal use only.
 5. **Test "Forgot your password?" with a real email.** It was only tested against a fake Supabase. The app URL must be in Supabase → Authentication → URL Configuration → Redirect URLs.
 6. **Optional: direct email.** Configure EmailJS in Settings → Email. Without it, emails open in Gmail or Outlook ready to send.
 
