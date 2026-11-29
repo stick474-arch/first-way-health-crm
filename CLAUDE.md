@@ -67,7 +67,7 @@ js/views/*.js         One file per page (dashboard, contacts, organizations, pip
 js/work.js, taskdrawer.js   Asana-style tasks: projects, sections, task panel, inbox
 js/chat.js, chatui.js, chatdock.js   Slack-style chat
 js/notes.js           Keep-style personal notes engine
-js/finance.js         Finance calculations (cash, burn, runway, P&L, licenses)
+js/finance.js         Finance calculations (cash, burn, runway, P&L, licenses, startup cost plan)
 js/md.js              Markdown for committee documents (tables, clickable checklists)
 js/mailer.js          Email: opens Gmail/Outlook, or sends through EmailJS if configured
 supabase/*.sql        schema.sql, chat.sql, then upgrade-01, -02, -03 in order

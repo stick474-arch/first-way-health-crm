@@ -160,7 +160,116 @@ const Fin = (() => {
 
   const budgetFor = (catId) => Number(S.all('budgets').find((b) => b.category === catId)?.monthly) || 0;
 
+  // ---- Startup cost plan -------------------------------------------------------------------
+  // A menu of what it costs to start: required items are always counted, optional ones only when
+  // the partners include them. An item can carry a reduction (a subsidy, a startup program or a
+  // free alternative) that the partners switch on once they know they qualify. Amounts are cheap
+  // 2026 estimates for Medellín, editable per item; choices live in settings.finance.startup.
+  const PLAN_GROUPS = ['Legal & incorporation', 'Accounting & taxes', 'Technology', 'Operations', 'Sales & marketing', 'Team'];
+  const PLAN_ITEMS = [
+    { id: 'sas', group: 'Legal & incorporation', required: true, cat: 'opex-taxes', once: 600000, monthly: 0,
+      name: 'Register the SAS at the Cámara de Comercio de Medellín',
+      note: 'Registry tax (a share of the subscribed capital in the by-laws) + registration fees + matrícula mercantil.',
+      red: { kind: 'Subsidy', label: 'Ley 1780 de 2016 · young entrepreneurs', once: 300000,
+        note: 'Matrícula mercantil and its first renewal are waived when partners aged 35 or younger hold at least half plus one of the shares (Decreto 639 de 2017). The registry tax is still paid. Confirm with the Cámara de Comercio.' } },
+    { id: 'rut', group: 'Legal & incorporation', required: true, cat: 'opex-taxes', once: 0, monthly: 0,
+      name: 'RUT and electronic signature at the DIAN', note: 'Free. Needed to invoice and to open the bank account.' },
+    { id: 'lawyer', group: 'Legal & incorporation', required: true, cat: 'opex-legal', once: 1500000, monthly: 0,
+      name: 'Lawyer: by-laws and shareholders’ agreement', note: 'Drafting or reviewing the by-laws and the agreement with vesting.',
+      red: { kind: 'Startup program', label: 'Free incorporation advice', once: 500000,
+        note: 'The Cámara de Comercio de Medellín para Antioquia and university entrepreneurship centers give free incorporation advice; you pay only a lawyer’s final review.' } },
+    { id: 'tm-sic', group: 'Legal & incorporation', def: true, cat: 'opex-legal', once: 1371000, monthly: 0,
+      name: 'Trademark “Ethryon” at the SIC (class 35)', note: 'Official 2026 fee per class, filed online. Protects the name in Colombia.',
+      red: { kind: 'Subsidy', label: 'SIC MiPyme fee', once: 1179000,
+        note: 'Reduced fee for micro and small companies; the discount certificate must be issued before filing. When the SIC runs its “Maratón de Marcas” the cut is larger.' } },
+    { id: 'tm-us', group: 'Legal & incorporation', cat: 'opex-legal', once: 350, cur: 'USD', monthly: 0,
+      name: 'US trademark at the USPTO (class 35)', note: 'Worth it once the first US clients sign.' },
+    { id: 'accountant', group: 'Accounting & taxes', required: true, cat: 'opex-legal', once: 0, monthly: 600000,
+      name: 'Accountant (contador público, part-time)', note: 'Monthly bookkeeping, VAT and withholding returns, the annual income tax return.',
+      red: { kind: 'Startup program', label: 'University accounting clinic', monthly: 300000,
+        note: 'Some Medellín universities and the SENA run accounting clinics for new companies. A contador público still has to sign the returns.' } },
+    { id: 'invoice', group: 'Accounting & taxes', required: true, cat: 'opex-software', once: 0, monthly: 0,
+      name: 'Electronic invoicing (DIAN free tool)', note: 'Free with the DIAN’s own invoicing tool. Paid software is optional below.' },
+    { id: 'bank', group: 'Accounting & taxes', required: true, cat: 'opex-bank', once: 0, monthly: 25000,
+      name: 'Company bank account', note: 'Handling fee and transfers; withdrawals also pay the 4×1000 tax. Some digital banks charge no fee.' },
+    { id: 'books', group: 'Accounting & taxes', cat: 'opex-software', once: 0, monthly: 80000,
+      name: 'Invoicing & accounting software', note: 'Alegra, Siigo or similar, if the accountant does not provide one.' },
+    { id: 'domain', group: 'Technology', required: true, cat: 'opex-software', once: 160, cur: 'USD', monthly: 0,
+      name: 'Domain ethryon.ai (2 years)', note: '.ai domains are sold with a 2-year minimum; the renewal costs about the same.' },
+    { id: 'email', group: 'Technology', required: true, cat: 'opex-software', once: 0, monthly: 21, cur: 'USD',
+      name: 'Email on @ethryon.ai · Google Workspace (3 users)', note: 'Business Starter, about USD 7 per user.',
+      red: { kind: 'Free alternative', label: 'Zoho Mail free plan', monthly: 0,
+        note: 'Free for up to 5 users with basic features (web and app, no desktop client). Move to Workspace later.' } },
+    { id: 'supabase', group: 'Technology', cat: 'opex-software', once: 0, monthly: 25, cur: 'USD',
+      name: 'Supabase Pro (this CRM’s database)', note: 'The free plan covers 3 users but pauses after a week without use; Pro adds daily backups.' },
+    { id: 'ai', group: 'Technology', cat: 'opex-software', once: 0, monthly: 60, cur: 'USD',
+      name: 'AI assistants (3 users)', note: 'Internal use only, as decided on Nov 28.' },
+    { id: 'phone', group: 'Operations', cat: 'opex-software', once: 0, monthly: 30, cur: 'USD',
+      name: 'US phone number and VoIP', note: 'A US number for sales calls and client support.' },
+    { id: 'cowork', group: 'Operations', cat: 'opex-office', once: 0, monthly: 450000,
+      name: 'Coworking desk in Medellín', note: 'One flexible desk for meetings; the team keeps working remotely.',
+      red: { kind: 'Startup program', label: 'Incubator or accelerator space', monthly: 0,
+        note: 'Programs such as Ruta N and university incubators often include desk space for the startups they select.' } },
+    { id: 'insurance', group: 'Operations', cat: 'opex-other', once: 0, monthly: 250000,
+      name: 'Professional liability / cyber insurance', note: 'US clients often ask for it before signing.' },
+    { id: 'salesnav', group: 'Sales & marketing', cat: 'opex-marketing', once: 0, monthly: 99, cur: 'USD',
+      name: 'LinkedIn Sales Navigator (1 seat)', note: 'For prospecting US decision makers.' },
+    { id: 'print', group: 'Sales & marketing', cat: 'opex-marketing', once: 150000, monthly: 0,
+      name: 'Business cards and printed one-pagers', note: 'For events and client visits.' },
+    { id: 'travel', group: 'Sales & marketing', cat: 'opex-travel', once: 0, monthly: 300000,
+      name: 'Client meetings and events', note: 'Local transport, meals and event tickets.' },
+    { id: 'salary', group: 'Team', cat: 'opex-payroll', once: 0, monthly: 2952000,
+      name: 'CEO salary · 1 minimum wage with benefits', note: '2026 minimum wage $1.750.905 + transport allowance + social security and benefits (about 1.7× the wage).',
+      red: { kind: 'Subsidy', label: 'Employer contribution exemption (art. 114-1 E.T.)', monthly: 2715500,
+        note: 'Companies that pay income tax skip the employer’s health (8.5%), SENA (2%) and ICBF (3%) contributions for staff earning under 10 minimum wages.' } },
+  ];
+  const RED_KINDS = ['Subsidy', 'Startup program', 'Free alternative'];
+
+  const planCfg = () => cfg().startup || {};
+  // Every item (catalog + custom) with the partners' choices and edited amounts applied
+  function planItems() {
+    const p = planCfg();
+    const ov = p.items || {};
+    return [...PLAN_ITEMS, ...(p.custom || []).map((c) => ({ ...c, custom: true }))].map((it) => {
+      const o = ov[it.id] || {};
+      const red = o.noRed ? null : (it.red || o.red ? { ...(it.red || {}), ...(o.red || {}) } : null);
+      const x = { ...it, ...o, red, cur: o.cur || it.cur || 'COP' };
+      x.on = it.required ? true : (o.on ?? it.on ?? !!it.def);
+      x.reduce = !!red && !!(o.reduce ?? it.reduce);
+      return x;
+    });
+  }
+  // One item's cost in the base currency, with or without its reduction
+  function itemCost(it, withReduction = it.reduce) {
+    const r = withReduction && it.red ? it.red : {};
+    const once = r.once ?? it.once;
+    const monthly = r.monthly ?? it.monthly;
+    return { once: convert(Number(once) || 0, it.cur, base()), monthly: convert(Number(monthly) || 0, it.cur, base()) };
+  }
+  function planTotals() {
+    const t = { once: 0, monthly: 0, onceFull: 0, monthlyFull: 0, required: { once: 0, monthly: 0 }, optional: { once: 0, monthly: 0 }, byGroup: {}, count: 0 };
+    for (const it of planItems()) {
+      if (!it.on) continue;
+      const c = itemCost(it);
+      const f = itemCost(it, false);
+      t.once += c.once; t.monthly += c.monthly; t.onceFull += f.once; t.monthlyFull += f.monthly; t.count++;
+      const k = it.required ? 'required' : 'optional';
+      t[k].once += c.once; t[k].monthly += c.monthly;
+      t.byGroup[it.group] = (t.byGroup[it.group] || 0) + c.once + c.monthly * 12;
+    }
+    t.firstYear = t.once + t.monthly * 12;
+    t.firstYearFull = t.onceFull + t.monthlyFull * 12;
+    t.savings = t.firstYearFull - t.firstYear;
+    return t;
+  }
+  // Month labels for the next n months, starting with the current one
+  const monthsAhead = (n) => {
+    const d = new Date();
+    return Array.from({ length: n }, (_, i) => { const x = new Date(d.getFullYear(), d.getMonth() + i, 1); return `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, '0')}`; });
+  };
+
   return {
+    PLAN_GROUPS, PLAN_ITEMS, RED_KINDS, planCfg, planItems, itemCost, planTotals, monthsAhead,
     cfg, base, cat, group, toBase, convert, fmt, signed, baseAmount, balance, cash, pl, burn, runway, monthsBack, monthLabel, monthKey,
     subMonthly, committedMonthly, perAgent, agentCount, upcoming, subPeriodAmount, nextDateAfter, owedToFounders, contributions, vested, budgetFor, kindOf, curOf, active,
   };

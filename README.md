@@ -90,7 +90,7 @@ Why Supabase over Firebase for this app: the data is relational (contacts ↔ or
 2. **SQL Editor → New query**: paste [`supabase/schema.sql`](supabase/schema.sql) and run it.
 3. Add the first admin(s) (edit the email and run):
    ```sql
-   insert into public.crm_members (email, role) values ('you@ethryon.com', 'admin')
+   insert into public.crm_members (email, role) values ('you@ethryon.ai', 'admin')
    on conflict (email) do update set role = 'admin';
    ```
 4. **Authentication → URL Configuration**: set *Site URL* to your app URL (e.g. `https://stick474-arch.github.io/first-way-health-crm/`) and add it to *Redirect URLs* (add `http://localhost:5173` too for local testing).

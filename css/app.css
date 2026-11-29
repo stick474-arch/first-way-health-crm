@@ -1085,3 +1085,53 @@ tr.planned td { opacity: .6; font-style: italic; }
 /* Ethryon wordmark: Barlow Condensed caps, wide tracking (direction D · Tridente) */
 .wordmark { font-family: var(--display); font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; }
 .brand-text strong .wordmark { font-size: inherit; color: inherit; }
+
+/* ---- Line chart (finance projections). Series colors validated for contrast and color-blind separation. ---- */
+.lchart { --viz-1: #0b7f9e; --viz-2: #a86a12; position: relative; width: 100%; min-height: 200px; }
+.lchart-legend { --viz-1: #0b7f9e; --viz-2: #a86a12; display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 12px; color: var(--text-2); margin-bottom: 6px; }
+.lchart-legend span, .lchart-tip span { display: inline-flex; align-items: center; gap: 6px; }
+.sw { display: inline-block; width: 14px; height: 0; border-top: 2px solid var(--viz-1); border-radius: 2px; }
+.sw.s2 { border-top-color: var(--viz-2); }
+.sw.ref { border-top: 1px dashed var(--muted); }
+.lchart svg { display: block; overflow: visible; font-family: var(--font); }
+.lchart .grid { stroke: var(--border); stroke-width: 1; }
+.lchart .zero { stroke: var(--border-strong); stroke-width: 1; }
+.lchart .ref { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 4 4; }
+.lchart .ytick, .lchart .xtick { fill: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums; }
+.lchart .endlabel { fill: var(--text-2); font-size: 11.5px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.lchart .endlabel.muted { fill: var(--muted); font-weight: 500; }
+.lchart .line { fill: none; stroke: var(--viz-1); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.lchart .line.s2 { stroke: var(--viz-2); }
+.lchart .cross { stroke: var(--border-strong); stroke-width: 1; }
+.lchart .dot { fill: var(--viz-1); stroke: var(--surface); stroke-width: 2; }
+.lchart .dot.s2 { fill: var(--viz-2); }
+.lchart .hit { fill: transparent; cursor: crosshair; }
+.lchart-tip { display: none; position: absolute; top: -6px; transform: translateY(-100%); background: var(--surface); border: 1px solid var(--border-strong); box-shadow: var(--shadow-2); border-radius: 8px; padding: 7px 10px; font-size: 12px; pointer-events: none; z-index: 3; white-space: nowrap; flex-direction: column; gap: 2px; }
+.lchart-tip b { font-variant-numeric: tabular-nums; }
+.lchart-table { margin-top: 8px; font-size: 12px; }
+.lchart-table summary { cursor: pointer; color: var(--muted); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .lchart, :root:not([data-theme="light"]) .lchart-legend, :root:not([data-theme="light"]) .lchart-tip { --viz-1: #1d9aa5; --viz-2: #b87f1a; }
+}
+:root[data-theme="dark"] .lchart, :root[data-theme="dark"] .lchart-legend { --viz-1: #1d9aa5; --viz-2: #b87f1a; }
+
+/* ---- Startup cost plan ---- */
+.plan-table td { vertical-align: top; }
+.plan-table .plan-on { width: 34px; padding-right: 0; }
+.plan-table .plan-on input { width: 16px; height: 16px; margin-top: 2px; accent-color: var(--primary); }
+.plan-table tr.off td:not(.plan-on) { opacity: .55; }
+.plan-table td small.block { margin-top: 2px; max-width: 62ch; }
+.plan-red { font-size: 12.5px; padding: 6px 0 0; align-items: flex-start; }
+.plan-red input { margin-top: 2px; }
+.plan-red.disabled { opacity: .6; cursor: default; }
+.plan-red-note { font-size: 11.5px; padding-left: 24px; }
+@media (max-width: 640px) {
+  .plan-table thead { display: none; }
+  .plan-table tr { display: grid; grid-template-columns: 30px minmax(0, 1fr) minmax(0, 1fr) 36px; border-bottom: 1px solid var(--border); }
+  .plan-table td { border: 0; padding: 4px 6px; }
+  .plan-table td:nth-child(1) { grid-row: 1 / span 2; padding-top: 10px; }
+  .plan-table td:nth-child(2) { grid-column: 2 / 5; padding-top: 10px; }
+  .plan-table td:nth-child(3), .plan-table td:nth-child(4) { text-align: left; padding-bottom: 10px; }
+  .plan-table td:nth-child(3)::before, .plan-table td:nth-child(4)::before { content: attr(data-label); display: block; font-size: 11px; color: var(--muted); }
+  .plan-red-note { padding-left: 0; }
+}

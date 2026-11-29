@@ -34,17 +34,18 @@ Last updated: **November 29, 2026**. Read together with [CLAUDE.md](CLAUDE.md). 
   - Accounts in COP and USD, a single ledger, P&L, burn and runway.
   - Subscriptions and licenses with cost per agent.
   - Budget, cap table with vesting, and a month-end close checklist.
+  - **Startup costs** (Nov 29, 2026): a menu of what it costs to start in Medellín. Required items always count; optional ones count when ticked. Items can carry a reduction (subsidy such as Ley 1780 de 2016 or art. 114-1 E.T., a startup program, or a free alternative) that is switched on once the partners know they qualify. Amounts are editable 2026 estimates, custom costs can be added, and the plan can become the monthly budget. Choices live in `settings.finance.startup`. The plan feeds the Overview: a 12-month cash projection chart (current burn vs. burn + plan) and the runway with the plan.
 - **Settings:** team access and roles, email (EmailJS, optional), committees, data import/export.
 - **Sign-in:** password, magic link and "Forgot your password?".
 
 ## Pending, in priority order
 
 1. **New name "Ethryon" and the brand design.** "Aetherium" is already used in Colombia.
-   - **Name:** the partners chose **Ethryon** (Nov 2026). It is not verified yet. Check:
-     1. Exact name in RUES.
-     2. Similar marks in SIC class 35 and USPTO.
-     3. The .com domain.
-     4. Dictation to 3 English speakers.
+   - **Name:** the partners chose **Ethryon** (Nov 2026). Checks:
+     1. Exact name in RUES: clear.
+     2. Similar marks in SIC class 35 and USPTO: clear.
+     3. Domain: the partners chose **Ethryon.ai** (Nov 29, R-2026-025). Example emails in the app and the brand guide use @ethryon.ai.
+     4. Dictation to 3 English speakers: pending.
      - The earlier options (Aethryon, Aetharis, Zenithia) were dropped.
    - **Design:** four directions, all with the name Ethryon and a symbol built on the E.
      - A · Orbit: a gold geometric E whose middle line is a full orbit (ellipse + small planet), Unbounded caps on night blue.
@@ -55,7 +56,7 @@ Last updated: **November 29, 2026**. Read together with [CLAUDE.md](CLAUDE.md). 
    - **Vote:** https://claude.ai/artifact/Uyjw9h4oLri59wazJyXm5B. Each partner scores the 4 designs from 1 to 5 on the 6 criteria of the comparison slide and sends the vote. The highest total wins; on a tie, the favourite of more partners wins. Votes save only for people with **edit** access, so Felipe shares it from Share with edit rights.
    - **Chosen (Nov 28, 2026): D · Tridente.** The app is rebranded: name Ethryon, trident mark (sidebar, sign-in, favicon, Main company logo), Tridente colors in light and dark mode, Barlow Condensed wordmark. Old names in saved settings (Aetherium, First Way Health) migrate to Ethryon on load.
    - Brand guide redone for Ethryon · Tridente (Nov 29, 2026): `brand/brand-guidelines.html` and `brand/Ethryon-Brand-Guidelines.pdf`.
-   - Still pending: the name checks above.
+   - Still pending: the dictation check, buying ethryon.ai, and filing the SIC trademark (it is in Finance → Startup costs).
 2. **Supabase upgrades.** Confirm with Felipe which scripts he has run, in this order: `schema.sql` (done), `chat.sql`, `upgrade-01.sql`, `upgrade-02.sql`, `upgrade-03.sql`. Without them:
    - Projects, finance, custom channels, threads and reactions don't sync.
    - Notes stay in each browser.
@@ -68,8 +69,9 @@ Last updated: **November 29, 2026**. Read together with [CLAUDE.md](CLAUDE.md). 
      - The project "Company launch · ready to invoice in 30 days" with 19 tasks.
      - The Administrative Committee with the guide, and a `#resources` channel.
      - English roles for the 3 partners, and the tools task reassigned to Diego.
-4. **Test "Forgot your password?" with a real email.** It was only tested against a fake Supabase. The app URL must be in Supabase → Authentication → URL Configuration → Redirect URLs.
-5. **Optional: direct email.** Configure EmailJS in Settings → Email. Without it, emails open in Gmail or Outlook ready to send.
+4. **Check the Nov 28–29 meetings import in production.** Felipe imports `Downloadsthryon-meetings-2026-11-28-29.json` (Settings → Data → Add from file). Expected: 2 held meetings + the Tuesday Dec 1 review, resolutions R-2026-013 to 026, the projects "Shareholders' agreement · consolidated company" and "Business case · product and pricing" with 26 tasks, and the Nov 29 roles. Open questions noted in the tasks: who the lawyer is ("Eli"), which law "Ley 13" means, and the AI/hybrid service plans vs. AI for internal use only.
+5. **Test "Forgot your password?" with a real email.** It was only tested against a fake Supabase. The app URL must be in Supabase → Authentication → URL Configuration → Redirect URLs.
+6. **Optional: direct email.** Configure EmailJS in Settings → Email. Without it, emails open in Gmail or Outlook ready to send.
 
 ## Ideas proposed, not started
 

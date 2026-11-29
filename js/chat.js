@@ -61,8 +61,8 @@ const Chat = (() => {
     const ago = (min) => new Date(Date.now() - min * 60000).toISOString();
     const id = () => U.uid('msg');
     const msg = (channel, min, author_name, author_email, body, extra = {}) => ({ id: id(), channel, created_at: ago(min), author_name, author_email, body, parent_id: null, meta: {}, edited_at: null, ...extra });
-    const j = ['Jordan Ellis', 'jordan@ethryon.com'];
-    const t = ['Taylor Brooks', 'taylor@ethryon.com'];
+    const j = ['Jordan Ellis', 'jordan@ethryon.ai'];
+    const t = ['Taylor Brooks', 'taylor@ethryon.ai'];
     const pricing = msg('general', 300, ...j, 'Northside asked for the *2-year pricing* again. I will send it before Friday.');
     const care = msg('general', 280, ...t, 'CareBridge signed the co-referral draft :tada: Uploading it to their record now.');
     const poll = msg('general', 120, ...t, '📊 Team lunch on Friday?', { meta: { poll: { question: 'Team lunch on Friday?', options: ['Yes, 12:30', 'Yes, 1:30', 'Can’t make it'] } } });

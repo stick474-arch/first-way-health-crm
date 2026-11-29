@@ -5,7 +5,7 @@ Views.finance = (() => {
   const S = Store;
   const esc = U.esc;
   const state = { q: '', month: '', account: '', group: '', status: '', budgetMonth: '' };
-  const TABS = [['', 'Overview'], ['transactions', 'Transactions'], ['accounts', 'Accounts'], ['subscriptions', 'Subscriptions & licenses'], ['budget', 'Budget'], ['equity', 'Equity']];
+  const TABS = [['', 'Overview'], ['transactions', 'Transactions'], ['accounts', 'Accounts'], ['subscriptions', 'Subscriptions & licenses'], ['startup', 'Startup costs'], ['budget', 'Budget'], ['equity', 'Equity']];
   const NEEDS = ['Business need', 'Risk & compliance', 'Nice to have'];
   const SUB_STATUS = ['Active', 'Trial', 'Cancelled'];
   const CLOSE_STEPS = [
@@ -69,6 +69,13 @@ Views.finance = (() => {
     const closeDone = (Fin.cfg().close || {})[thisM] || [];
     const plRows = months.map((m) => ({ m, r: Fin.pl(m) }));
     const runwayAlert = isFinite(run.months) && run.months < 6;
+    // Cash projection: today's burn alone vs. today's burn plus the startup plan
+    const plan = Fin.planTotals();
+    const projLabels = Fin.monthsAhead(13).map((m, i) => (i === 0 ? 'Now' : Fin.monthLabel(m)));
+    const projBase = projLabels.map((_, i) => cash - burn.monthly * i);
+    const projPlan = projLabels.map((_, i) => cash - plan.once - (burn.monthly + plan.monthly) * i);
+    const planBurn = burn.monthly + plan.monthly;
+    const planRun = planBurn > 0 ? Math.max(0, (cash - plan.once) / planBurn) : Infinity;
 
     root.innerHTML = `
       ${head(`Cash, burn and runway in ${esc(Fin.base())} · USD at ${esc(Fin.fmt(Fin.cfg().usdRate, 'COP'))}`)}
@@ -88,10 +95,14 @@ Views.finance = (() => {
       <div class="kpis">
         <a class="card kpi" href="#/finance/accounts"><span class="kpi-label">${UI.icon('database')}Cash on hand</span><span class="kpi-value">${money(cash, { compact: true })}</span><span class="kpi-sub">${U.plural(accounts.length, 'account')}</span></a>
         <div class="card kpi"><span class="kpi-label">${UI.icon('activity')}Monthly net burn</span><span class="kpi-value">${money(burn.monthly, { compact: true })}</span><span class="kpi-sub">average of ${U.plural(burn.months, 'month')}, excludes financing</span></div>
-        <div class="card kpi ${runwayAlert ? 'alert' : ''}"><span class="kpi-label">${UI.icon('clock')}Runway</span><span class="kpi-value">${esc(isFinite(run.months) ? `${run.months.toFixed(1)} mo` : '∞')}</span><span class="kpi-sub">${esc(run.until ? `until ~${U.fmtDate(run.until)}` : run.label)}</span></div>
+        <div class="card kpi ${runwayAlert ? 'alert' : ''}"><span class="kpi-label">${UI.icon('clock')}Runway</span><span class="kpi-value">${esc(isFinite(run.months) ? `${run.months.toFixed(1)} mo` : '∞')}</span><span class="kpi-sub">${esc(run.until ? `until ~${U.fmtDate(run.until)}` : run.label)} · <a href="#/finance/startup">${esc(isFinite(planRun) ? `${planRun.toFixed(1)} mo` : '∞')} with startup plan</a></span></div>
         <div class="card kpi"><span class="kpi-label">${UI.icon('dollar')}Revenue this month</span><span class="kpi-value">${money(cur.revenue, { compact: true })}</span><span class="kpi-sub">${mom == null ? 'no revenue last month' : `${mom >= 0 ? '+' : ''}${Math.round(mom * 100)}% vs last month`} · margin ${pct(cur.grossMargin)}</span></div>
         <a class="card kpi" href="#/finance/subscriptions"><span class="kpi-label">${UI.icon('list')}Committed per month</span><span class="kpi-value">${money(committed, { compact: true })}</span><span class="kpi-sub">subscriptions & licenses${perAgent != null ? ` · ${money(perAgent, { compact: true })} per agent` : ''}</span></a>
         <a class="card kpi ${owed ? 'alert' : ''}" href="#/finance/transactions"><span class="kpi-label">${UI.icon('users')}Owed to founders</span><span class="kpi-value">${money(owed, { compact: true })}</span><span class="kpi-sub">paid personally, not yet reimbursed</span></a>
+      </div>
+      <div class="card" style="margin-bottom:16px">
+        <div class="card-head"><h2>Cash projection</h2><span class="sub">next 12 months · today’s burn, with and without the startup plan</span><div class="right"><a class="small" href="#/finance/startup">Startup plan: ${money(plan.once, { compact: true })} + ${money(plan.monthly, { compact: true })}/mo</a></div></div>
+        <div class="card-body">${lineChart({ title: 'Projected cash over the next 12 months', labels: projLabels, series: [{ name: 'With the startup plan', short: 'with plan', cls: 's1', values: projPlan }, { name: 'Current burn only', short: 'current burn', cls: 's2', values: projBase }] })}${projPlan[12] < 0 ? `<p class="small muted" style="margin:8px 0 0">Below zero is money the partners still have to put in: ${money(-projPlan[12], { compact: true })} over 12 months with the plan.</p>` : ''}</div>
       </div>
       <div class="grid grid-main">
         <div class="stack">
@@ -347,11 +358,265 @@ Views.finance = (() => {
       : `<div class="card">${UI.empty('landmark', 'No cap table yet', 'Add each founder with their shares and vesting schedule, and the option pool if you reserve one.', '<button class="btn btn-primary" data-act="newShareholder">Add the first holder</button> <button class="btn" data-act="newShareholder" data-founders="1">Add the founders</button>')}</div>`}`;
   }
 
+  // ---- Line chart (one axis, ≤3 series, hover crosshair) ----------------------------------------
+  // Rendered as a placeholder first and drawn at the container's real width by mountCharts().
+  const chartSpecs = new Map();
+  let chartSeq = 0;
+  function lineChart(spec) {
+    const id = `lc${++chartSeq}`;
+    chartSpecs.set(id, spec);
+    const legend = spec.series.length > 1 || spec.ref
+      ? `<div class="lchart-legend">${spec.series.map((s) => `<span><i class="sw ${s.cls}"></i>${esc(s.name)}</span>`).join('')}${spec.ref ? `<span><i class="sw ref"></i>${esc(spec.ref.label)}</span>` : ''}</div>` : '';
+    return `${legend}<div class="lchart" data-chart="${id}" role="img" aria-label="${esc(spec.title)}"></div>
+      <details class="lchart-table"><summary>Show as a table</summary><div class="table-wrap"><table class="table">
+        <thead><tr><th>Month</th>${spec.series.map((s) => `<th class="num">${esc(s.name)}</th>`).join('')}</tr></thead>
+        <tbody>${spec.labels.map((l, i) => `<tr><td>${esc(l)}</td>${spec.series.map((s) => `<td class="num">${money(s.values[i])}</td>`).join('')}</tr>`).join('')}</tbody></table></div></details>`;
+  }
+  const niceStep = (span) => {
+    const raw = span / 4 || 1;
+    const p = 10 ** Math.floor(Math.log10(raw));
+    return [1, 2, 2.5, 5, 10].map((m) => m * p).find((x) => x >= raw);
+  };
+  function drawChart(el, spec) {
+    const W = Math.max(280, el.clientWidth || 600);
+    const narrow = W < 520;
+    const H = narrow ? 200 : 230;
+    const L = narrow ? 46 : 58;
+    const R = narrow ? 10 : 132;
+    const T = 12;
+    const B = 26;
+    const n = spec.labels.length;
+    const all = spec.series.flatMap((s) => s.values).concat(spec.ref ? [spec.ref.value] : []);
+    const step = niceStep((Math.max(1, ...all) - Math.min(0, ...all)));
+    const yMin = Math.floor(Math.min(0, ...all) / step) * step;
+    const yMax = Math.ceil(Math.max(1, ...all) / step) * step;
+    const x = (i) => L + (n === 1 ? 0 : (i * (W - L - R)) / (n - 1));
+    const y = (v) => T + ((yMax - v) * (H - T - B)) / (yMax - yMin || 1);
+    const ticks = [];
+    for (let v = yMin; v <= yMax + step / 2; v += step) ticks.push(v);
+    const every = narrow ? 3 : n > 13 ? 2 : 1;
+    const short = (v) => fmt(v, Fin.base(), { compact: true });
+    // End labels: direct-label each line, nudged apart when they collide
+    const ends = spec.series.map((s) => ({ s, y: y(s.values[n - 1]) })).sort((a, b) => a.y - b.y);
+    for (let i = 1; i < ends.length; i++) if (ends[i].y - ends[i - 1].y < 15) ends[i].y = ends[i - 1].y + 15;
+    el.innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" aria-hidden="true">
+      ${ticks.map((v) => `<line class="${v === 0 ? 'zero' : 'grid'}" x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}"/><text class="ytick" x="${L - 8}" y="${y(v) + 4}" text-anchor="end">${esc(short(v))}</text>`).join('')}
+      ${spec.labels.map((l, i) => (i % every === 0 ? `<text class="xtick" x="${x(i)}" y="${H - 8}" text-anchor="${i === 0 ? 'start' : i === n - 1 ? 'end' : 'middle'}">${esc(l)}</text>` : '')).join('')}
+      ${spec.ref ? `<line class="ref" x1="${L}" x2="${W - R}" y1="${y(spec.ref.value)}" y2="${y(spec.ref.value)}"/>` : ''}
+      ${spec.series.map((s) => `<path class="line ${s.cls}" d="${s.values.map((v, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)} ${y(v).toFixed(1)}`).join(' ')}"/>`).join('')}
+      ${narrow ? '' : ends.map((e) => `<text class="endlabel" x="${W - R + 8}" y="${e.y + 4}">${esc(short(e.s.values[n - 1]))} · ${esc(e.s.short || e.s.name)}</text>`).join('')}
+      ${spec.ref && !narrow ? `<text class="endlabel muted" x="${W - R + 8}" y="${y(spec.ref.value) + 4}">${esc(spec.ref.label)}</text>` : ''}
+      <line class="cross" x1="0" x2="0" y1="${T}" y2="${H - B}" style="display:none"/>
+      ${spec.series.map((s, k) => `<circle class="dot ${s.cls}" data-k="${k}" r="4.5" style="display:none"/>`).join('')}
+      <rect class="hit" x="${L}" y="0" width="${W - L - R}" height="${H}"/>
+    </svg><div class="lchart-tip" role="status"></div>`;
+    const svg = el.querySelector('svg');
+    const tip = el.querySelector('.lchart-tip');
+    const cross = svg.querySelector('.cross');
+    const show = (i) => {
+      cross.setAttribute('x1', x(i)); cross.setAttribute('x2', x(i)); cross.style.display = '';
+      svg.querySelectorAll('.dot').forEach((d) => { const s = spec.series[d.dataset.k]; d.setAttribute('cx', x(i)); d.setAttribute('cy', y(s.values[i])); d.style.display = ''; });
+      tip.innerHTML = `<b>${esc(spec.labels[i])}</b>${spec.series.map((s) => `<span><i class="sw ${s.cls}"></i>${esc(s.name)} <b>${money(s.values[i])}</b></span>`).join('')}${spec.ref ? `<span class="muted">${esc(spec.ref.label)} ${money(spec.ref.value)}</span>` : ''}`;
+      tip.style.display = 'flex';
+      const left = Math.min(Math.max(0, x(i) - tip.offsetWidth / 2), W - tip.offsetWidth);
+      tip.style.left = `${left}px`;
+    };
+    const hide = () => { cross.style.display = 'none'; tip.style.display = 'none'; svg.querySelectorAll('.dot').forEach((d) => { d.style.display = 'none'; }); };
+    const hit = svg.querySelector('.hit');
+    hit.addEventListener('pointermove', (e) => {
+      const r = svg.getBoundingClientRect();
+      const i = Math.round(((e.clientX - r.left - L) / (W - L - R)) * (n - 1));
+      show(Math.max(0, Math.min(n - 1, i)));
+    });
+    hit.addEventListener('pointerleave', hide);
+  }
+  function mountCharts(root) {
+    root.querySelectorAll('[data-chart]').forEach((el) => { const spec = chartSpecs.get(el.dataset.chart); if (spec) { el._spec = spec; drawChart(el, spec); } });
+    chartSpecs.clear();
+  }
+  let resizeTimer = 0;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => document.querySelectorAll('[data-chart]').forEach((el) => { if (el._spec) drawChart(el, el._spec); }), 200);
+  });
+
+  // ---- Startup costs: a menu of required and optional costs, with reductions ----------------
+  const planSave = (patch) => {
+    const c = Fin.cfg();
+    S.setSettings({ finance: { ...c, startup: { ...Fin.planCfg(), ...patch } } });
+  };
+  const planItemPatch = (id, patch) => {
+    const p = Fin.planCfg();
+    const custom = p.custom || [];
+    if (custom.some((x) => x.id === id)) planSave({ custom: custom.map((x) => (x.id === id ? { ...x, ...patch } : x)) });
+    else planSave({ items: { ...(p.items || {}), [id]: { ...((p.items || {})[id] || {}), ...patch } } });
+  };
+  const RED_COLOR = { Subsidy: 'green', 'Startup program': 'blue', 'Free alternative': 'violet' };
+
+  function costCell(it, key) {
+    const c = Fin.itemCost(it)[key];
+    const f = Fin.itemCost(it, false)[key];
+    if (!f && !c) return '<span class="muted">—</span>';
+    return `${c !== f ? `<s class="muted small">${money(f, { compact: true })}</s> ` : ''}<b>${money(c)}</b>`;
+  }
+
+  function startup(root) {
+    const items = Fin.planItems();
+    const t = Fin.planTotals();
+    const cash = Fin.cash();
+    const canW = Cloud.canWrite;
+    const covers = t.monthly > 0 ? Math.max(0, (cash - t.once) / t.monthly) : Infinity;
+    const labels = Fin.monthsAhead(13).map((m, i) => (i === 0 ? 'Start' : Fin.monthLabel(m)));
+    const cumul = (once, monthly) => labels.map((_, i) => once + monthly * i);
+    const series = [{ name: 'With the reductions you switched on', short: 'with reductions', cls: 's1', values: cumul(t.once, t.monthly) }];
+    if (t.savings > 0) series.push({ name: 'Without reductions', short: 'without', cls: 's2', values: cumul(t.onceFull, t.monthlyFull) });
+    const byGroup = Fin.PLAN_GROUPS.map((g) => ({ label: g, value: t.byGroup[g] || 0 })).filter((r) => r.value);
+    const reds = items.filter((it) => it.red && it.on);
+    root.innerHTML = `
+      ${head('What it costs to start: required costs, the options you choose, and the reductions you can apply for')}
+      ${tabs('startup')}
+      <div class="banner info">${UI.icon('sliders')}<div>Required costs always count. Tick the optional ones you want to plan for. Switch on a <b>reduction</b> only once you know you qualify (young-entrepreneur subsidies, startup programs or free alternatives). Amounts are 2026 estimates for Medellín in ${esc(Fin.base())}; click any item to change it. Also worth applying for: <b>Fondo Emprender</b> (SENA), non-repayable seed capital that would show up as financing, not as a cost.</div></div>
+      <div class="kpis">
+        <div class="card kpi"><span class="kpi-label">${UI.icon('flag')}To start · one-time</span><span class="kpi-value">${money(t.once, { compact: true })}</span><span class="kpi-sub">${t.onceFull !== t.once ? `${money(t.onceFull, { compact: true })} without reductions` : `required ${money(t.required.once, { compact: true })}`}</span></div>
+        <div class="card kpi"><span class="kpi-label">${UI.icon('calendar')}Every month</span><span class="kpi-value">${money(t.monthly, { compact: true })}</span><span class="kpi-sub">required ${money(t.required.monthly, { compact: true })} · optional ${money(t.optional.monthly, { compact: true })}</span></div>
+        <div class="card kpi"><span class="kpi-label">${UI.icon('activity')}First 12 months</span><span class="kpi-value">${money(t.firstYear, { compact: true })}</span><span class="kpi-sub">${t.savings > 0 ? `<span class="pos">saves ${money(t.savings, { compact: true })}</span> with reductions` : 'no reductions switched on'}</span></div>
+        <a class="card kpi ${cash < t.firstYear ? 'alert' : ''}" href="#/finance/accounts"><span class="kpi-label">${UI.icon('clock')}Today’s cash covers</span><span class="kpi-value">${esc(isFinite(covers) ? `${covers.toFixed(1)} mo` : '∞')}</span><span class="kpi-sub">${cash < t.firstYear ? `${money(t.firstYear - cash, { compact: true })} more needed for 12 months` : `cash on hand ${money(cash, { compact: true })}`}</span></a>
+      </div>
+      <div class="card" style="margin-bottom:16px">
+        <div class="card-head"><h2>Money needed over the first 12 months</h2><span class="sub">cumulative · one-time costs at the start, then every month</span></div>
+        <div class="card-body">${lineChart({ title: 'Cumulative startup spend over 12 months', labels, series, ref: cash > 0 && cash <= 2 * Math.max(t.firstYear, t.firstYearFull) ? { value: cash, label: 'Cash today' } : null })}${cash > 2 * Math.max(t.firstYear, t.firstYearFull) ? `<p class="small muted" style="margin:8px 0 0">Today’s cash (${money(cash, { compact: true })}) is more than twice the 12-month need, so it is left off the chart.</p>` : ''}</div>
+      </div>
+      <div class="grid grid-main">
+        <div class="stack">
+          ${Fin.PLAN_GROUPS.map((g) => {
+            const list = items.filter((it) => it.group === g);
+            if (!list.length) return '';
+            return `<div class="card">
+              <div class="card-head"><h3>${esc(g)}</h3><span class="sub">${money(t.byGroup[g] || 0, { compact: true })} in 12 months</span></div>
+              <div class="table-wrap"><table class="table plan-table">
+                <thead><tr><th class="plan-on"><span class="sr-only">Include</span></th><th>Cost</th><th class="num">One-time</th><th class="num">Per month</th><th></th></tr></thead>
+                <tbody>${list.map((it) => {
+                  const save = it.red ? (() => { const f = Fin.itemCost(it, false); const r = Fin.itemCost(it, true); return f.once - r.once + (f.monthly - r.monthly) * 12; })() : 0;
+                  return `<tr class="${it.on ? '' : 'off'}">
+                    <td class="plan-on"><input type="checkbox" data-plan-on="${esc(it.id)}" ${it.on ? 'checked' : ''} ${it.required || !canW ? 'disabled' : ''} aria-label="Include ${esc(it.name)}"></td>
+                    <td><b>${esc(it.name)}</b> ${it.required ? UI.badge('Required', 'slate') : ''}${it.custom ? ` ${UI.badge('Custom', 'teal')}` : ''}
+                      <small class="block muted">${esc(it.note || '')}</small>
+                      ${it.red ? `<label class="check plan-red ${it.on ? '' : 'disabled'}"><input type="checkbox" data-plan-red="${esc(it.id)}" ${it.reduce ? 'checked' : ''} ${it.on && canW ? '' : 'disabled'}><span>${UI.badge(it.red.kind || 'Reduction', RED_COLOR[it.red.kind] || 'green')} ${esc(it.red.label || 'Reduction')}${save > 0 ? ` <span class="muted">· saves ${money(save, { compact: true })} a year</span>` : ''}</span></label>
+                        ${it.red.note ? `<small class="block muted plan-red-note">${esc(it.red.note)}</small>` : ''}` : ''}</td>
+                    <td class="num nowrap" data-label="One-time">${costCell(it, 'once')}${it.cur !== Fin.base() ? `<small class="block muted">priced in ${esc(it.cur)}</small>` : ''}</td>
+                    <td class="num nowrap" data-label="Per month">${costCell(it, 'monthly')}</td>
+                    <td class="num">${canW ? `<button class="btn btn-sm btn-ghost" data-act="editPlanItem" data-id="${esc(it.id)}" title="Edit amounts" aria-label="Edit ${esc(it.name)}">${UI.icon('edit')}</button>` : ''}</td>
+                  </tr>`;
+                }).join('')}</tbody></table></div></div>`;
+          }).join('')}
+          ${canW ? `<div class="row wrap" style="gap:8px"><button class="btn btn-primary" data-act="newPlanItem">${UI.icon('plus')}Add a cost</button>
+            <button class="btn" data-act="planToBudget" title="Set each category’s monthly budget from this plan">${UI.icon('list')}Use as monthly budget</button>
+            <button class="btn btn-ghost" data-act="resetPlan">Reset to the suggested plan</button></div>` : ''}
+        </div>
+        <div class="stack">
+          <div class="card">
+            <div class="card-head"><h3>First 12 months by area</h3><span class="sub">one-time + 12 × monthly</span></div>
+            <div class="card-body">${bars(byGroup)}</div>
+          </div>
+          <div class="card">
+            <div class="card-head"><h3>Reductions to apply for</h3><span class="sub">${reds.filter((r) => r.reduce).length} of ${reds.length} switched on</span></div>
+            <div class="card-body flush"><div class="list">${reds.length ? reds.map((it) => {
+              const f = Fin.itemCost(it, false); const r = Fin.itemCost(it, true);
+              const save = f.once - r.once + (f.monthly - r.monthly) * 12;
+              return `<div class="list-item"><span class="acc-ic">${UI.icon(it.reduce ? 'check' : 'clock')}</span>
+                <div class="li-main"><b>${esc(it.red.label || 'Reduction')}</b><small>${esc(it.red.kind || '')} · ${esc(it.name)}</small></div>
+                <div class="li-side num ${it.reduce ? 'pos' : 'muted'}">${money(save, { compact: true })}<small class="block muted">${it.reduce ? 'counted' : 'not counted'}</small></div></div>`;
+            }).join('') : '<div class="empty-sm">No included item has a reduction.</div>'}</div></div>
+          </div>
+        </div>
+      </div>`;
+    root.onchange = (e) => {
+      const on = e.target.dataset.planOn;
+      const red = e.target.dataset.planRed;
+      if (on) planItemPatch(on, { on: e.target.checked });
+      if (red) planItemPatch(red, { reduce: e.target.checked });
+    };
+  }
+
+  function editPlanItem(id) {
+    const it = id ? Fin.planItems().find((x) => x.id === id) : null;
+    if (id && !it) return;
+    const isCustom = !it || it.custom;
+    const fields = [
+      ...(isCustom ? [
+        { name: 'name', label: 'Cost', required: true, span: 2 },
+        { name: 'group', label: 'Area', type: 'select', options: Fin.PLAN_GROUPS },
+        { name: 'cat', label: 'Budget category', type: 'select', options: catOptions(['cogs', 'opex']) },
+        { name: 'required', label: 'Type', type: 'select', options: [{ value: '', label: 'Optional — we choose' }, { value: '1', label: 'Required' }] },
+      ] : [{ type: 'html', html: `<div><b>${esc(it.name)}</b><small class="block muted">${esc(it.note || '')}</small></div>` }]),
+      { name: 'cur', label: 'Currency', type: 'select', options: S.CURRENCIES },
+      { name: 'once', label: 'One-time amount', type: 'number', min: 0, step: 'any' },
+      { name: 'monthly', label: 'Monthly amount', type: 'number', min: 0, step: 'any' },
+      { type: 'section', label: 'Reduction', help: 'A subsidy, startup program or free alternative that lowers this cost. Leave both amounts empty if there is none.' },
+      { name: 'redKind', label: 'Kind', type: 'select', options: Fin.RED_KINDS },
+      { name: 'redLabel', label: 'Name', placeholder: 'e.g. Ley 1780 de 2016' },
+      { name: 'redOnce', label: 'One-time with the reduction', type: 'number', min: 0, step: 'any' },
+      { name: 'redMonthly', label: 'Monthly with the reduction', type: 'number', min: 0, step: 'any' },
+      { name: 'redNote', label: 'Who qualifies / how to apply', type: 'textarea', rows: 2, span: 2 },
+      ...(isCustom ? [{ name: 'note', label: 'Notes', type: 'textarea', rows: 2, span: 2 }] : []),
+    ];
+    const v = it || { group: 'Operations', cat: 'opex-other', cur: Fin.base(), once: 0, monthly: 0 };
+    const r = v.red || {};
+    UI.formModal({
+      title: it ? 'Edit cost' : 'Add a cost',
+      fields,
+      values: { ...v, required: v.required ? '1' : '', redKind: r.kind || 'Subsidy', redLabel: r.label || '', redOnce: r.once ?? '', redMonthly: r.monthly ?? '', redNote: r.note || '' },
+      onSubmit: (d) => {
+        const blank = (x) => x === '' || x == null || Number.isNaN(x);
+        const num = (x) => (blank(x) ? undefined : Number(x) || 0);
+        const hasRed = !blank(d.redOnce) || !blank(d.redMonthly);
+        const red = hasRed ? { kind: d.redKind, label: d.redLabel || 'Reduction', once: num(d.redOnce), monthly: num(d.redMonthly), note: d.redNote || '' } : null;
+        const amounts = { cur: d.cur, once: Number(d.once) || 0, monthly: Number(d.monthly) || 0 };
+        if (isCustom) {
+          const p = Fin.planCfg();
+          const rec = { id: it?.id || `cst_${Date.now().toString(36)}`, name: d.name, group: d.group, cat: d.cat, required: d.required === '1', note: d.note || '', ...amounts, red, on: it ? it.on : true, reduce: it ? it.reduce && !!red : false };
+          const custom = (p.custom || []).filter((x) => x.id !== rec.id);
+          planSave({ custom: [...custom, rec] });
+        } else {
+          planItemPatch(it.id, { ...amounts, red, noRed: !red, ...(red ? {} : { reduce: false }) });
+        }
+        UI.toast('Startup plan updated', 'success');
+      },
+      onDelete: it && it.custom ? () => { const p = Fin.planCfg(); planSave({ custom: (p.custom || []).filter((x) => x.id !== it.id) }); } : null,
+    });
+  }
+
+  async function resetPlan() {
+    if (!(await UI.confirm('Your choices, edited amounts and added costs go back to the suggested plan.', { title: 'Reset the startup plan?', okText: 'Reset' }))) return;
+    planSave({ items: {}, custom: [] });
+    UI.toast('Startup plan reset');
+  }
+
+  async function planToBudget() {
+    const by = {};
+    for (const it of Fin.planItems()) {
+      if (!it.on) continue;
+      const m = Fin.itemCost(it).monthly;
+      if (m) by[it.cat || 'opex-other'] = (by[it.cat || 'opex-other'] || 0) + m;
+    }
+    const cats = Object.keys(by);
+    if (!cats.length) { UI.toast('Nothing monthly in the plan yet', 'error'); return; }
+    if (!(await UI.confirm(`The monthly budget of ${U.plural(cats.length, 'category', 'categories')} will be replaced by this plan’s monthly costs.`, { title: 'Use the plan as the monthly budget?', okText: 'Replace budgets', danger: false }))) return;
+    for (const c of cats) {
+      const cur = S.all('budgets').find((b) => b.category === c);
+      const v = Math.round(by[c]);
+      if (cur) S.update('budgets', cur.id, { monthly: v }); else S.upsert('budgets', { category: c, monthly: v });
+    }
+    UI.toast('Budget updated from the startup plan', 'success');
+    location.hash = '#/finance/budget';
+  }
+
   function render(root, params = []) {
     const tab = params[0] || '';
     root.onchange = null;
     root.oninput = null;
-    ({ transactions, accounts, subscriptions, budget, equity }[tab] || overview)(root);
+    ({ transactions, accounts, subscriptions, startup, budget, equity }[tab] || overview)(root);
+    mountCharts(root);
   }
 
   // ---- Forms -------------------------------------------------------------------------------
@@ -578,6 +843,7 @@ Views.finance = (() => {
       editShareholder: (ds) => editShareholder(ds.id),
       editFinanceSettings: () => editFinanceSettings(),
       exportTransactions, exportSubscriptions, exportPL,
+      editPlanItem: (ds) => editPlanItem(ds.id), newPlanItem: () => editPlanItem(), resetPlan, planToBudget,
     },
   };
 })();

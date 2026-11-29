@@ -14,8 +14,8 @@ const Sample = (() => {
 
     // Team
     const me = mk('users', { name: yourName || 'You', email: '', role: 'Founder & CEO' });
-    const jordan = mk('users', { name: 'Jordan Ellis', email: 'jordan@ethryon.com', role: 'Business Development' });
-    const taylor = mk('users', { name: 'Taylor Brooks', email: 'taylor@ethryon.com', role: 'Operations' });
+    const jordan = mk('users', { name: 'Jordan Ellis', email: 'jordan@ethryon.ai', role: 'Business Development' });
+    const taylor = mk('users', { name: 'Taylor Brooks', email: 'taylor@ethryon.ai', role: 'Operations' });
     d.settings.currentUserId = me.id;
     d.settings.committees = ['Audit & Finance', 'Compensation', 'Governance & Nominating', 'Clinical Quality'];
 
