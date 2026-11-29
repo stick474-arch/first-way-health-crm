@@ -2,27 +2,25 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Aetherium · Brand Guidelines</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600;700&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<title>Ethryon · Brand Guidelines</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
   @page { size: A4; margin: 0; }
   :root {
-    --abyss: #070e22; --void: #0e1b3d; --line-dark: #1b2a52; --aether: #2f8f9d; --aether-strong: #1f6f7c; --starlight: #9fe3ec;
-    --lumen: #e3a93b; --amber: #ff9900; --glint: #ffc266; --bronze: #c46f16; --patina: #4e2f0e; --old-gold: #c9a55c;
-    --surface: #f4f6f8; --ink: #0f1a2a; --ink-muted: #4f5d6e; --line: #d9e0e7; --on-void: #e8eef4; --muted-dark: #9daaba;
-    --display: "Unbounded", "Segoe UI", sans-serif; --sans: "Instrument Sans", "Segoe UI", sans-serif; --mono: "JetBrains Mono", Consolas, monospace;
-    --amber-grad: linear-gradient(160deg, #5a340f 0%, #a8641e 20%, #ff9900 40%, #ffc266 50%, #e08a1e 64%, #8a4f14 82%, #4e2f0e 100%);
-    --old-grad: linear-gradient(160deg, #9c7a3c 0%, #f0d99a 42%, #c9a55c 64%, #8a6a2f 100%);
+    --abyss: #050f1c; --abisal: #081b2e; --line-dark: #16324a; --marea: #1c5d6e; --marea-strong: #154956; --marea-soft: #dcebee; --shallows: #7fb3bf;
+    --oro: #c9a55c; --bronce: #8c6b2a; --oro-light: #e3cb93; --espuma: #e8eef0;
+    --surface: #f1f5f6; --ink: #0f1a2a; --ink-muted: #4f5d6e; --line: #d6e0e4; --muted-dark: #9aaebb;
+    --display: "Barlow Condensed", "Segoe UI", sans-serif; --sans: "Instrument Sans", "Segoe UI", sans-serif; --mono: "JetBrains Mono", Consolas, monospace;
   }
   * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   html, body { margin: 0; background: #ffffff; color: var(--ink); font-family: var(--sans); }
   .page { width: 210mm; height: 297mm; position: relative; overflow: hidden; page-break-after: always; break-after: page; display: flex; flex-direction: column; padding: 18mm 18mm 14mm; }
   .page:last-child { page-break-after: auto; break-after: auto; }
-  .dark { background: var(--abyss); color: var(--on-void); }
+  .dark { background: var(--abisal); color: var(--espuma); }
   .eyebrow { font-family: var(--mono); font-size: 8.5pt; letter-spacing: .16em; text-transform: uppercase; color: var(--ink-muted); }
   .dark .eyebrow { color: var(--muted-dark); }
-  h1 { font-family: var(--display); font-weight: 600; font-size: 30pt; line-height: 1.05; letter-spacing: -.02em; margin: 6mm 0 4mm; text-wrap: balance; }
-  h2 { font-family: var(--display); font-weight: 500; font-size: 13pt; letter-spacing: -.01em; margin: 0 0 3mm; }
+  h1 { font-family: var(--display); font-weight: 600; font-size: 34pt; line-height: 1; letter-spacing: .01em; text-transform: uppercase; margin: 6mm 0 4mm; text-wrap: balance; }
+  h2 { font-family: var(--display); font-weight: 600; font-size: 15pt; letter-spacing: .04em; text-transform: uppercase; margin: 0 0 3mm; }
   p { font-size: 10.5pt; line-height: 1.55; margin: 0 0 3mm; max-width: 150mm; }
   .muted { color: var(--ink-muted); }
   .dark .muted { color: var(--muted-dark); }
@@ -36,8 +34,7 @@
   .dark .label { color: var(--muted-dark); }
   ul { margin: 0; padding-left: 4.5mm; font-size: 10pt; line-height: 1.55; }
   li { margin-bottom: 1.2mm; }
-  .gold-a { background: var(--amber-grad); -webkit-background-clip: text; background-clip: text; color: transparent; font-weight: 700; }
-  .gold-rest { background: var(--old-grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .wm { font-family: var(--display); font-weight: 600; letter-spacing: .14em; text-transform: uppercase; line-height: 1; }
   .swatch { border-radius: 2.5mm; overflow: hidden; border: 1px solid var(--line); }
   .swatch .chip { height: 22mm; }
   .swatch .meta { padding: 2.5mm 3mm; font-size: 8.5pt; line-height: 1.45; }
@@ -49,130 +46,116 @@
   table { width: 100%; border-collapse: collapse; font-size: 9pt; }
   td, th { text-align: left; padding: 2mm 2mm; border-bottom: 1px solid var(--line); vertical-align: baseline; }
   th { font-family: var(--mono); font-size: 7pt; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-muted); font-weight: 500; }
+  .lock { display: flex; align-items: center; gap: 4mm; }
 </style>
 </head>
 <body>
 
+<!-- The trident E, drawn once and reused. viewBox 0 0 120 120. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="trident-arms" viewBox="0 0 120 120"><path d="M30 16 L43 16 L43 104 L30 104 Z M43 18 L90 18 L106 24.5 L90 31 L43 31 Z M43 89 L90 89 L106 95.5 L90 102 L43 102 Z"/></symbol>
+    <symbol id="trident-shaft" viewBox="0 0 120 120"><path d="M4 54 L94 54 L114 60 L94 66 L4 66 Z"/></symbol>
+    <!-- App icon: the trident on an Abisal tile -->
+    <symbol id="tile" viewBox="0 0 120 120"><rect width="120" height="120" rx="27" fill="#081B2E"/><g transform="translate(9 9) scale(.85)"><path d="M30 16 L43 16 L43 104 L30 104 Z M43 18 L90 18 L106 24.5 L90 31 L43 31 Z M43 89 L90 89 L106 95.5 L90 102 L43 102 Z" fill="#E8EEF0"/><path d="M4 54 L94 54 L114 60 L94 66 L4 66 Z" fill="#C9A55C"/></g></symbol>
+    <symbol id="mark-dark" viewBox="0 0 120 120"><path d="M30 16 L43 16 L43 104 L30 104 Z M43 18 L90 18 L106 24.5 L90 31 L43 31 Z M43 89 L90 89 L106 95.5 L90 102 L43 102 Z" fill="#E8EEF0"/><path d="M4 54 L94 54 L114 60 L94 66 L4 66 Z" fill="#C9A55C"/></symbol>
+    <symbol id="mark-light" viewBox="0 0 120 120"><path d="M30 16 L43 16 L43 104 L30 104 Z M43 18 L90 18 L106 24.5 L90 31 L43 31 Z M43 89 L90 89 L106 95.5 L90 102 L43 102 Z" fill="#081B2E"/><path d="M4 54 L94 54 L114 60 L94 66 L4 66 Z" fill="#8C6B2A"/></symbol>
+  </defs>
+</svg>
+
 <!-- 1 · COVER -->
-<section class="page dark" style="padding: 18mm;">
-  <svg aria-hidden="true" viewBox="0 0 210 297" style="position:absolute; inset:0; width:210mm; height:297mm;">
-    <circle cx="105" cy="128" r="92" fill="none" stroke="#1b2a52" stroke-width="0.35"></circle>
-    <circle cx="105" cy="128" r="86" fill="none" stroke="#1b2a52" stroke-width="0.25" stroke-dasharray="0.6 3"></circle>
-    <circle cx="105" cy="128" r="70" fill="none" stroke="#14224a" stroke-width="9" opacity="0.6"></circle>
-    <g fill="#b8ecf2"><circle cx="20" cy="30" r="0.35" opacity=".7"></circle><circle cx="186" cy="24" r="0.4" opacity=".7"></circle><circle cx="194" cy="88" r="0.3" opacity=".5"></circle><circle cx="14" cy="120" r="0.35" opacity=".6"></circle><circle cx="198" cy="170" r="0.35" opacity=".6"></circle><circle cx="28" cy="214" r="0.3" opacity=".5"></circle><circle cx="160" cy="40" r="0.25" opacity=".5"></circle><circle cx="48" cy="52" r="0.25" opacity=".4"></circle></g>
+<section class="page dark" style="padding: 18mm; background: var(--abyss);">
+  <svg aria-hidden="true" viewBox="0 0 210 297" preserveAspectRatio="none" style="position:absolute; inset:0; width:210mm; height:297mm;">
+    <g stroke="#16324a" stroke-width="0.35" fill="none">
+      <path d="M0 196 H210"/><path d="M0 204 H210" opacity=".8"/><path d="M0 212 H210" opacity=".6"/><path d="M0 220 H210" opacity=".45"/><path d="M0 228 H210" opacity=".3"/>
+    </g>
+    <path d="M0 124.5 H150" stroke="#16324a" stroke-width="0.35"/>
   </svg>
-  <div style="position:relative; display:flex; justify-content:space-between;"><span class="eyebrow">Brand guidelines · v1</span><span class="eyebrow" style="color:#ffc266;">October 2026</span></div>
-  <svg role="img" aria-label="The Aetherium mark" viewBox="0 0 240 240" style="position:relative; width:132mm; height:132mm; align-self:center; margin-top:6mm;">
-    <defs>
-      <linearGradient id="cvA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5a340f"></stop><stop offset=".2" stop-color="#a8641e"></stop><stop offset=".4" stop-color="#ff9900"></stop><stop offset=".52" stop-color="#ffc266"></stop><stop offset=".72" stop-color="#c46f16"></stop><stop offset=".86" stop-color="#e08a1e"></stop><stop offset="1" stop-color="#4e2f0e"></stop></linearGradient>
-      <linearGradient id="cvO" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1f6f7c"></stop><stop offset=".5" stop-color="#9fe3ec"></stop><stop offset="1" stop-color="#1f6f7c"></stop></linearGradient>
-      <filter id="cvW" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" seed="7" result="n"></feTurbulence><feColorMatrix in="n" type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.11  0 0 0 0 0.02  0 0 0 -2.2 1.35" result="s"></feColorMatrix><feComposite in="s" in2="SourceGraphic" operator="in" result="w"></feComposite><feMerge><feMergeNode in="SourceGraphic"></feMergeNode><feMergeNode in="w"></feMergeNode></feMerge></filter>
-    </defs>
-    <circle cx="120" cy="120" r="104" fill="none" stroke="#24386a" stroke-width="5" stroke-dasharray="0.9 26.32"></circle>
-    <circle cx="120" cy="120" r="92" fill="none" stroke="#1b2a52" stroke-width=".8" stroke-dasharray="1.5 5"></circle>
-    <path d="M120 108 L180 60 L132 120 L180 180 L120 132 L60 180 L108 120 L60 60 Z" fill="#111d40"></path>
-    <path d="M120 120 L120 14 L106 106 Z M120 120 L226 120 L134 106 Z M120 120 L120 226 L106 134 Z M120 120 L14 120 L106 134 Z" fill="#24386a"></path><path d="M120 120 L120 14 L134 106 Z M120 120 L226 120 L134 134 Z M120 120 L120 226 L134 134 Z M120 120 L14 120 L106 106 Z" fill="#172752"></path>
-    <path d="M24.9 173.7 A98 26 -14 0 1 215.1 126.3" fill="none" stroke="url(#cvO)" stroke-width="3" opacity=".5"></path>
-    <path d="M120 40 L188 206 L162 206 L120 98 L78 206 L52 206 Z" fill="url(#cvA)" filter="url(#cvW)"></path>
-    <path d="M120 60 L176 198 L170 198 L120 78 L70 198 L64 198 Z" fill="none" stroke="#4e2f0e" stroke-width=".7" opacity=".6"></path>
-    <path d="M120 40 L188 206 L162 206 L120 98 L78 206 L52 206 Z" fill="none" stroke="#ffd9a0" stroke-width=".8" opacity=".55"></path>
-    <circle cx="120" cy="40" r="13" fill="#070e22"></circle>
-    <path d="M120 14 Q122.2 37.8 138 40 Q122.2 42.2 120 66 Q117.8 42.2 102 40 Q117.8 37.8 120 14 Z" fill="#ffffff" stroke="#070e22" stroke-width="1.5" paint-order="stroke"></path>
-    <path d="M152 14 Q152.8 23.2 160 24 Q152.8 24.8 152 34 Q151.2 24.8 144 24 Q151.2 23.2 152 14 Z" fill="#b8ecf2"></path>
-    <path d="M215.1 126.3 A98 26 -14 0 1 24.9 173.7" fill="none" stroke="url(#cvO)" stroke-width="5" stroke-linecap="round"></path>
-    <circle cx="40.8" cy="183.1" r="4.5" fill="#ff9900"></circle>
-  </svg>
+  <div style="position:relative; display:flex; justify-content:space-between;"><span class="eyebrow">Brand guidelines · v2</span><span class="eyebrow" style="color:#e3cb93;">November 2026</span></div>
+  <svg role="img" aria-label="The Ethryon mark" style="position:relative; width:118mm; height:118mm; align-self:center; margin-top:12mm;"><use href="#mark-dark"/></svg>
   <div style="position:relative; margin-top:auto; text-align:center;">
-    <div style="font-family:var(--display); font-weight:600; font-size:46pt; letter-spacing:-.02em; line-height:1;"><span class="gold-a">A</span><span class="gold-rest">etherium</span></div>
-    <p style="margin:5mm auto 0; text-align:center; color:#9daaba; font-size:12pt;">The invisible channel where information and work travel.</p>
+    <div class="wm" style="font-size:60pt; letter-spacing:.16em; padding-left:.16em;">Ethryon</div>
+    <p style="margin:6mm auto 0; text-align:center; color:#9aaebb; font-size:12pt;">We don't outsource tasks. We improve your operation.</p>
   </div>
-  <div class="foot" style="position:relative;"><span>Brand guidelines</span><span>For the Aetherium team</span></div>
+  <div class="foot" style="position:relative;"><span>Brand guidelines · Direction D · Tridente</span><span>For the Ethryon team</span></div>
 </section>
 
 <!-- 2 · THE IDEA -->
 <section class="page">
   <span class="eyebrow">01 · The idea</span>
-  <h1>Named after the medium that lets light travel</h1>
-  <p><b>Aetherium</b> comes from <i>Aether</i>, the element ancient cosmology said filled the empty space of the universe and let light cross it. That is what we do: we are the invisible channel through which information and work move between clients, the team and the board.</p>
-  <p>The brand should feel like that medium: calm, clear, quietly precise, with one point of light where attention belongs.</p>
+  <h1>Three points, one heading</h1>
+  <p>The E of <b>Ethryon</b> is drawn as a horizontal trident: three points, one for each partner, and a gold shaft that runs through the middle and out ahead. It stands for the strength to take every operation where it has to go.</p>
+  <p>The brand should feel like deep water: calm on the surface, steady underneath, and moving in one clear direction. Gold appears once, where the shaft points.</p>
   <div class="grid3" style="margin-top:6mm;">
-    <div class="panel dark" style="background:var(--void);"><span class="label">The void</span><h2 style="margin-top:3mm;">Deep space blues</h2><p class="muted" style="font-size:9.5pt;">Abyss and Void: the calm ground every piece starts from.</p></div>
-    <div class="panel" style="background:#ddf0f2; border-color:#b9dfe3;"><span class="label">The aether</span><h2 style="margin-top:3mm; color:var(--aether-strong);">The medium</h2><p class="muted" style="font-size:9.5pt;">Aether turquoise carries actions, links and the orbit in the logo.</p></div>
-    <div class="panel" style="background:#fff3df; border-color:#f3d7a8;"><span class="label">The light</span><h2 style="margin-top:3mm; color:#a8641e;">What travels</h2><p class="muted" style="font-size:9.5pt;">Amber and aged gold: the A, the photon, the one highlight per view.</p></div>
+    <div class="panel dark" style="background:var(--abisal);"><span class="label">The deep</span><h2 style="margin-top:3mm;">Abisal</h2><p class="muted" style="font-size:9.5pt;">Deep-sea blue: the calm ground every piece starts from.</p></div>
+    <div class="panel" style="background:var(--marea-soft); border-color:#bcd6dc;"><span class="label">The current</span><h2 style="margin-top:3mm; color:var(--marea-strong);">Marea</h2><p class="muted" style="font-size:9.5pt;">Tide blue carries actions, links and everything that moves work forward.</p></div>
+    <div class="panel" style="background:#f6efe0; border-color:#e6d6b2;"><span class="label">The heading</span><h2 style="margin-top:3mm; color:var(--bronce);">Oro</h2><p class="muted" style="font-size:9.5pt;">Gold is the shaft of the trident: the one highlight per view.</p></div>
   </div>
-  <h2 style="margin-top:10mm;">How we speak</h2>
+  <h2 style="margin-top:9mm;">What it says</h2>
+  <div class="grid3">
+    <div><span class="label">Strength</span><p style="font-size:9.5pt; margin-top:1.5mm;">An operation that holds under load: SLAs met, month after month.</p></div>
+    <div><span class="label">Direction</span><p style="font-size:9.5pt; margin-top:1.5mm;">Diagnose, design, transition, operate, improve. Always one next step.</p></div>
+    <div><span class="label">Team</span><p style="font-size:9.5pt; margin-top:1.5mm;">Three partners, one shaft. Our people and the client's, pulling the same way.</p></div>
+  </div>
+  <h2 style="margin-top:7mm;">How we speak</h2>
   <div class="grid2">
     <div>
       <div class="rule"><span class="yes">✓</span><span>Plain, confident, short. Say what happens: “Log interaction”, “Schedule meeting”, “Quorum met”.</span></div>
-      <div class="rule"><span class="yes">✓</span><span>Lead with the next step: “Follow up by Friday”.</span></div>
-      <div class="rule"><span class="yes">✓</span><span>Specific numbers, names and dates.</span></div>
+      <div class="rule"><span class="yes">✓</span><span>Lead with the next step and the number: “Service level 92.4%, target 90%”.</span></div>
+      <div class="rule"><span class="yes">✓</span><span>Client-facing copy is in English; internal notes may be in Spanish.</span></div>
     </div>
     <div>
       <div class="rule"><span class="no">✕</span><span>Hype, exclamation marks, emoji.</span></div>
-      <div class="rule"><span class="no">✕</span><span>Space clichés: “stellar”, “out of this world”, “to infinity”.</span></div>
+      <div class="rule"><span class="no">✕</span><span>Sea and weapon clichés: “dive deep”, “make waves”, “spearhead”, “conquer”.</span></div>
       <div class="rule"><span class="no">✕</span><span>Jargon our clients would not use themselves.</span></div>
     </div>
   </div>
-  <div class="foot"><span>Aetherium · Brand guidelines</span><span>02</span></div>
+  <div class="foot"><span>Ethryon · Brand guidelines</span><span>02</span></div>
 </section>
 
 <!-- 3 · LOGO SYSTEM -->
 <section class="page">
   <span class="eyebrow">02 · Logo system</span>
-  <h1>One mark, three ideas</h1>
-  <p>The official logo fuses three concepts: the <b>amber-gold A</b> in front, the <b>orbit</b> of the Orbital Star around it, and the <b>armillary star</b> behind it in dark blues. The Orbital Star and the armillary stay on as supporting graphics.</p>
+  <h1>The trident E</h1>
+  <p>One symbol, built from four straight pieces: a spine, two arms with pointed tips, and the gold shaft. No curves, no gradients, no effects. It reads the same at 16 px and on a building.</p>
   <div class="grid3" style="margin-top:4mm;">
     <div class="panel dark" style="display:flex; flex-direction:column; gap:3mm; align-items:center; text-align:center;">
-      <svg aria-hidden="true" viewBox="0 0 240 240" style="width:34mm; height:34mm; flex:none;"><defs><linearGradient id="f1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9a5a18"></stop><stop offset=".35" stop-color="#ff9900"></stop><stop offset=".55" stop-color="#ffc266"></stop><stop offset="1" stop-color="#7a4512"></stop></linearGradient><clipPath id="f1C"><rect width="240" height="240" rx="54"></rect></clipPath></defs><rect width="240" height="240" rx="54" fill="#0e1b3d"></rect><g clip-path="url(#f1C)"><path d="M120 120 L120 14 L106 106 Z M120 120 L226 120 L134 106 Z M120 120 L120 226 L106 134 Z M120 120 L14 120 L106 134 Z" fill="#22345a"></path><path d="M120 120 L120 14 L134 106 Z M120 120 L226 120 L134 134 Z M120 120 L120 226 L134 134 Z M120 120 L14 120 L106 106 Z" fill="#16264d"></path><path d="M24.9 173.7 A98 26 -14 0 1 215.1 126.3" fill="none" stroke="#4fb8c6" stroke-width="6" opacity=".4"></path><path d="M120 40 L188 206 L162 206 L120 98 L78 206 L52 206 Z" fill="url(#f1)"></path><circle cx="120" cy="40" r="14" fill="#0e1b3d"></circle><path d="M120 12 Q122.4 37.6 140 40 Q122.4 42.4 120 68 Q117.6 42.4 100 40 Q117.6 37.6 120 12 Z" fill="#ffffff"></path><path d="M215.1 126.3 A98 26 -14 0 1 24.9 173.7" fill="none" stroke="#6ccad6" stroke-width="10" stroke-linecap="round"></path><circle cx="40.8" cy="183.1" r="9" fill="#ff9900"></circle></g></svg>
-      <b style="font-size:10.5pt;">The Aetherium mark</b>
-      <span class="muted" style="font-size:8.5pt; line-height:1.45;">The official logo: the A in front, the orbit around it, the dark star behind. App icon, avatar, seals, documents.</span>
+      <svg aria-hidden="true" style="width:34mm; height:34mm;"><use href="#mark-dark"/></svg>
+      <b style="font-size:10.5pt;">Primary mark</b>
+      <span class="muted" style="font-size:8.5pt; line-height:1.45;">Espuma trident, gold shaft, on Abisal. Covers, documents, presentations.</span>
     </div>
-    <div class="panel dark" style="display:flex; flex-direction:column; gap:3mm; align-items:center; text-align:center;">
-      <svg aria-hidden="true" viewBox="0 0 120 120" style="width:34mm; height:34mm;">
-        <defs><linearGradient id="s1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"></stop><stop offset=".55" stop-color="#9fe3ec"></stop><stop offset="1" stop-color="#2f8f9d"></stop></linearGradient></defs>
-        <path d="M10.7 82 A54 18 -24 0 1 109.3 38" fill="none" stroke="#4fb8c6" stroke-width="2" opacity=".4"></path>
-        <path d="M60 8 Q64 56 88 60 Q64 64 60 96 Q56 64 32 60 Q56 56 60 8 Z" fill="url(#s1)"></path>
-        <path d="M109.3 38 A54 18 -24 0 1 10.7 82" fill="none" stroke="#4fb8c6" stroke-width="2"></path>
-        <path d="M95 14 Q96 23 104 24 Q96 25 95 34 Q94 25 86 24 Q94 23 95 14 Z" fill="#b8ecf2"></path>
-        <circle cx="41.7" cy="85.2" r="4" fill="#f0bd5a"></circle>
-      </svg>
-      <b style="font-size:10.5pt;">Source: the orbit</b>
-      <span class="muted" style="font-size:8.5pt; line-height:1.45;">A guiding star crossed by one orbit, a photon ahead. Small sizes, social avatars, decorative accents.</span>
+    <div class="panel" style="display:flex; flex-direction:column; gap:3mm; align-items:center; text-align:center;">
+      <svg aria-hidden="true" style="width:34mm; height:34mm;"><use href="#mark-light"/></svg>
+      <b style="font-size:10.5pt;">On light</b>
+      <span class="muted" style="font-size:8.5pt; line-height:1.45;">Abisal trident, Bronce shaft. Bronce keeps the gold readable on white.</span>
     </div>
-    <div class="panel dark" style="display:flex; flex-direction:column; gap:3mm; align-items:center; text-align:center;">
-      <svg aria-hidden="true" viewBox="0 0 240 240" style="width:34mm; height:34mm;">
-        <defs><linearGradient id="h1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"></stop><stop offset="1" stop-color="#b8ecf2"></stop></linearGradient><linearGradient id="h2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fe3ec"></stop><stop offset="1" stop-color="#2f8f9d"></stop></linearGradient></defs>
-        <circle cx="120" cy="120" r="113" fill="none" stroke="#1b2a52" stroke-width="1"></circle>
-        <circle cx="120" cy="120" r="110" fill="none" stroke="#4fb8c6" stroke-width="6" stroke-dasharray="0.9 27.9" opacity=".6"></circle>
-        <path d="M120 0 L124 7 L116 7 Z" fill="#f0bd5a"></path>
-        <circle cx="120" cy="120" r="94" fill="none" stroke="#2f8f9d" stroke-width=".8" stroke-dasharray="1.5 5" opacity=".7"></circle>
-        <path d="M28.65 160.67 A100 30 -24 0 1 211.35 79.33" fill="none" stroke="#4fb8c6" stroke-width="1.4" opacity=".35"></path>
-        <path d="M39.1 61.22 A100 30 36 0 1 200.9 178.78" fill="none" stroke="#2f8f9d" stroke-width="1" opacity=".3"></path>
-        <path d="M120 111 L152.5 87.5 L129 120 L152.5 152.5 L120 129 L87.5 152.5 L111 120 L87.5 87.5 Z" fill="#1f6f7c"></path>
-        <path d="M120 120 L120 18 L111.5 111.5 Z" fill="url(#h1)"></path><path d="M120 120 L120 18 L128.5 111.5 Z" fill="url(#h2)"></path>
-        <path d="M120 120 L178 120 L128.5 111.5 Z" fill="url(#h1)"></path><path d="M120 120 L178 120 L128.5 128.5 Z" fill="url(#h2)"></path>
-        <path d="M120 120 L120 192 L128.5 128.5 Z" fill="url(#h2)"></path><path d="M120 120 L120 192 L111.5 128.5 Z" fill="url(#h1)"></path>
-        <path d="M120 120 L62 120 L111.5 128.5 Z" fill="url(#h2)"></path><path d="M120 120 L62 120 L111.5 111.5 Z" fill="url(#h1)"></path>
-        <path d="M211.35 79.33 A100 30 -24 0 1 28.65 160.67" fill="none" stroke="#4fb8c6" stroke-width="1.6"></path>
-        <path d="M200.9 178.78 A100 30 36 0 1 39.1 61.22" fill="none" stroke="#2f8f9d" stroke-width="1.1" opacity=".85"></path>
-        <circle cx="84.9" cy="164.1" r="5" fill="#f0bd5a"></circle>
-      </svg>
-      <b style="font-size:10.5pt;">Source: the dark star</b>
-      <span class="muted" style="font-size:8.5pt; line-height:1.45;">Faceted star, three orbits, a graduated celestial ring. Covers, posters, screens of 160px and up.</span>
+    <div class="panel" style="display:flex; flex-direction:column; gap:3mm; align-items:center; text-align:center;">
+      <svg aria-hidden="true" style="width:34mm; height:34mm;"><use href="#tile"/></svg>
+      <b style="font-size:10.5pt;">App icon</b>
+      <span class="muted" style="font-size:8.5pt; line-height:1.45;">The trident on a rounded Abisal tile. App, favicon, avatars.</span>
     </div>
   </div>
-  <h2 style="margin-top:9mm;">Anatomy of the mark</h2>
-  <div class="grid2">
+  <h2 style="margin-top:9mm;">Anatomy</h2>
+  <div class="grid2" style="align-items:center;">
+    <svg aria-hidden="true" viewBox="0 6 170 112" style="width:100%; height:62mm;">
+      <path d="M30 16 L43 16 L43 104 L30 104 Z" fill="#081B2E"/>
+      <path d="M43 18 L90 18 L106 24.5 L90 31 L43 31 Z M43 89 L90 89 L106 95.5 L90 102 L43 102 Z" fill="#1C5D6E"/>
+      <path d="M4 54 L94 54 L114 60 L94 66 L4 66 Z" fill="#C9A55C"/>
+      <g font-family="JetBrains Mono, monospace" font-size="5.4" fill="#4f5d6e" letter-spacing=".3">
+        <text x="112" y="26.5">1 · POINT</text>
+        <text x="120" y="62">2 · SHAFT</text>
+        <text x="112" y="97.5">3 · POINT</text>
+        <text x="25" y="114">4 · SPINE</text>
+      </g>
+    </svg>
     <div>
-      <div class="rule"><b style="color:#a8641e;">A</b><span><b>Amber-gold A.</b> Cast in gold worn by the years: patina, bronze, amber and a glint. It carries the name.</span></div>
-      <div class="rule"><b>✦</b><span><b>Guiding star.</b> Crowns the apex; its long north arm points the way.</span></div>
-    </div>
-    <div>
-      <div class="rule"><b style="color:var(--aether);">◯</b><span><b>The orbit.</b> Becomes the crossbar of the A: the aether that carries the work.</span></div>
-      <div class="rule"><b style="color:#2f8f9d;">•</b><span><b>Photon and sparkle.</b> Information in motion, and the people we work with.</span></div>
+      <div class="rule"><b style="color:var(--marea);">1·3</b><span><b>Two points.</b> The outer arms end in a 16-unit tip. With the shaft they make the three points.</span></div>
+      <div class="rule"><b style="color:var(--bronce);">2</b><span><b>The shaft.</b> Always gold. It starts behind the spine and reaches past the arms: the heading.</span></div>
+      <div class="rule"><b>4</b><span><b>The spine.</b> The upright of the E that holds the three together.</span></div>
+      <div class="rule"><b style="color:var(--ink-muted);">⌗</b><span><b>Geometry.</b> 120-unit grid. Bars 13 units thick; the shaft is 12. Tips at 106 and 114.</span></div>
     </div>
   </div>
-  <div class="foot"><span>Aetherium · Brand guidelines</span><span>03</span></div>
+  <div class="foot"><span>Ethryon · Brand guidelines</span><span>03</span></div>
 </section>
 
 <!-- 4 · LOGO USAGE -->
@@ -180,113 +163,118 @@
   <span class="eyebrow">03 · Using the logo</span>
   <h1>Lockups, sizes and space</h1>
   <div class="grid2" style="margin-top:2mm;">
-    <div class="panel dark" style="background:var(--void); display:flex; flex-direction:column; gap:5mm;">
-      <span class="label">Preferred · on void or abyss</span>
-      <div style="display:flex; align-items:center; gap:4mm;">
-        <svg aria-hidden="true" viewBox="0 0 240 240" style="width:15mm; height:15mm; flex:none;"><defs><linearGradient id="f2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9a5a18"></stop><stop offset=".35" stop-color="#ff9900"></stop><stop offset=".55" stop-color="#ffc266"></stop><stop offset="1" stop-color="#7a4512"></stop></linearGradient><clipPath id="f2C"><rect width="240" height="240" rx="54"></rect></clipPath></defs><rect width="240" height="240" rx="54" fill="#070e22"></rect><g clip-path="url(#f2C)"><path d="M120 120 L120 14 L106 106 Z M120 120 L226 120 L134 106 Z M120 120 L120 226 L106 134 Z M120 120 L14 120 L106 134 Z" fill="#22345a"></path><path d="M120 120 L120 14 L134 106 Z M120 120 L226 120 L134 134 Z M120 120 L120 226 L134 134 Z M120 120 L14 120 L106 106 Z" fill="#16264d"></path><path d="M24.9 173.7 A98 26 -14 0 1 215.1 126.3" fill="none" stroke="#4fb8c6" stroke-width="6" opacity=".4"></path><path d="M120 40 L188 206 L162 206 L120 98 L78 206 L52 206 Z" fill="url(#f2)"></path><circle cx="120" cy="40" r="14" fill="#070e22"></circle><path d="M120 12 Q122.4 37.6 140 40 Q122.4 42.4 120 68 Q117.6 42.4 100 40 Q117.6 37.6 120 12 Z" fill="#ffffff"></path><path d="M215.1 126.3 A98 26 -14 0 1 24.9 173.7" fill="none" stroke="#6ccad6" stroke-width="10" stroke-linecap="round"></path><circle cx="40.8" cy="183.1" r="9" fill="#ff9900"></circle></g></svg>
-        <span style="font-family:var(--display); font-weight:600; font-size:20pt; letter-spacing:-.02em;"><span class="gold-a">A</span><span class="gold-rest">etherium</span></span>
+    <div class="panel dark" style="background:var(--abisal); display:flex; flex-direction:column; gap:5mm;">
+      <span class="label">Preferred · on Abisal</span>
+      <div class="lock">
+        <svg aria-hidden="true" style="width:15mm; height:15mm; flex:none;"><use href="#mark-dark"/></svg>
+        <span class="wm" style="font-size:24pt;">Ethryon</span>
       </div>
-      <span class="muted" style="font-size:8.5pt;">Amber A, the rest of the name in aged gold.</span>
+      <span class="muted" style="font-size:8.5pt;">Espuma wordmark, gold only in the shaft.</span>
     </div>
     <div class="panel" style="background:var(--surface); display:flex; flex-direction:column; gap:5mm;">
       <span class="label">On light backgrounds</span>
-      <div style="display:flex; align-items:center; gap:4mm;">
-        <svg aria-hidden="true" viewBox="0 0 240 240" style="width:15mm; height:15mm; flex:none;"><defs><linearGradient id="f3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9a5a18"></stop><stop offset=".35" stop-color="#ff9900"></stop><stop offset=".55" stop-color="#ffc266"></stop><stop offset="1" stop-color="#7a4512"></stop></linearGradient><clipPath id="f3C"><rect width="240" height="240" rx="54"></rect></clipPath></defs><rect width="240" height="240" rx="54" fill="#0e1b3d"></rect><g clip-path="url(#f3C)"><path d="M120 120 L120 14 L106 106 Z M120 120 L226 120 L134 106 Z M120 120 L120 226 L106 134 Z M120 120 L14 120 L106 134 Z" fill="#22345a"></path><path d="M120 120 L120 14 L134 106 Z M120 120 L226 120 L134 134 Z M120 120 L120 226 L134 134 Z M120 120 L14 120 L106 106 Z" fill="#16264d"></path><path d="M24.9 173.7 A98 26 -14 0 1 215.1 126.3" fill="none" stroke="#4fb8c6" stroke-width="6" opacity=".4"></path><path d="M120 40 L188 206 L162 206 L120 98 L78 206 L52 206 Z" fill="url(#f3)"></path><circle cx="120" cy="40" r="14" fill="#0e1b3d"></circle><path d="M120 12 Q122.4 37.6 140 40 Q122.4 42.4 120 68 Q117.6 42.4 100 40 Q117.6 37.6 120 12 Z" fill="#ffffff"></path><path d="M215.1 126.3 A98 26 -14 0 1 24.9 173.7" fill="none" stroke="#6ccad6" stroke-width="10" stroke-linecap="round"></path><circle cx="40.8" cy="183.1" r="9" fill="#ff9900"></circle></g></svg>
-        <span style="font-family:var(--display); font-weight:600; font-size:20pt; letter-spacing:-.02em; color:var(--void);"><span class="gold-a">A</span>etherium</span>
+      <div class="lock">
+        <svg aria-hidden="true" style="width:15mm; height:15mm; flex:none;"><use href="#mark-light"/></svg>
+        <span class="wm" style="font-size:24pt; color:var(--abisal);">Ethryon</span>
       </div>
-      <span class="muted" style="font-size:8.5pt;">The icon keeps its void tile; the name goes deep blue with the amber A.</span>
+      <span class="muted" style="font-size:8.5pt;">Abisal wordmark; the shaft turns Bronce.</span>
     </div>
+  </div>
+  <div class="panel" style="margin-top:5mm; display:flex; align-items:center; justify-content:space-between; gap:6mm;">
+    <div class="lock"><svg aria-hidden="true" style="width:11mm; height:11mm; flex:none;"><use href="#tile"/></svg><span class="wm" style="font-size:17pt;">Ethryon</span></div>
+    <span class="muted" style="font-size:8.5pt; max-width:80mm;">Product lockup: the app icon tile with the wordmark in Ink. This is what the CRM sidebar shows.</span>
   </div>
   <div class="grid2" style="margin-top:7mm;">
     <div>
       <h2>Sizes</h2>
       <div style="display:flex; align-items:flex-end; gap:5mm; margin:3mm 0 3mm;">
-        <svg aria-hidden="true" viewBox="0 0 240 240" style="width:20mm; height:20mm; flex:none;"><defs><linearGradient id="f4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9a5a18"></stop><stop offset=".35" stop-color="#ff9900"></stop><stop offset=".55" stop-color="#ffc266"></stop><stop offset="1" stop-color="#7a4512"></stop></linearGradient><clipPath id="f4C"><rect width="240" height="240" rx="54"></rect></clipPath></defs><rect width="240" height="240" rx="54" fill="#0e1b3d"></rect><g clip-path="url(#f4C)"><path d="M120 120 L120 14 L106 106 Z M120 120 L226 120 L134 106 Z M120 120 L120 226 L106 134 Z M120 120 L14 120 L106 134 Z" fill="#22345a"></path><path d="M120 120 L120 14 L134 106 Z M120 120 L226 120 L134 134 Z M120 120 L120 226 L134 134 Z M120 120 L14 120 L106 106 Z" fill="#16264d"></path><path d="M24.9 173.7 A98 26 -14 0 1 215.1 126.3" fill="none" stroke="#4fb8c6" stroke-width="6" opacity=".4"></path><path d="M120 40 L188 206 L162 206 L120 98 L78 206 L52 206 Z" fill="url(#f4)"></path><circle cx="120" cy="40" r="14" fill="#0e1b3d"></circle><path d="M120 12 Q122.4 37.6 140 40 Q122.4 42.4 120 68 Q117.6 42.4 100 40 Q117.6 37.6 120 12 Z" fill="#ffffff"></path><path d="M215.1 126.3 A98 26 -14 0 1 24.9 173.7" fill="none" stroke="#6ccad6" stroke-width="10" stroke-linecap="round"></path><circle cx="40.8" cy="183.1" r="9" fill="#ff9900"></circle></g></svg>
-        <svg aria-hidden="true" viewBox="0 0 240 240" style="width:11mm; height:11mm;"><rect width="240" height="240" rx="54" fill="#0e1b3d"></rect><path d="M120 120 L120 22 L104 104 Z M120 120 L218 120 L136 104 Z M120 120 L120 218 L136 136 Z M120 120 L22 120 L104 136 Z" fill="#1c2c5a"></path><path d="M120 40 L192 210 L160 210 L120 104 L80 210 L48 210 Z" fill="#ffa31a"></path><path d="M218 124 A98 26 -14 0 1 22 176" fill="none" stroke="#6ccad6" stroke-width="14" stroke-linecap="round"></path><path d="M120 10 Q123 37 146 40 Q123 43 120 72 Q117 43 94 40 Q117 37 120 10 Z" fill="#ffffff" stroke="#0e1b3d" stroke-width="4" paint-order="stroke"></path></svg>
-        <svg aria-hidden="true" viewBox="0 0 240 240" style="width:6mm; height:6mm;"><rect width="240" height="240" rx="54" fill="#0e1b3d"></rect><path d="M120 30 L200 214 L160 214 L120 110 L80 214 L40 214 Z" fill="#ffa31a"></path></svg>
+        <svg aria-hidden="true" style="width:20mm; height:20mm;"><use href="#tile"/></svg>
+        <svg aria-hidden="true" style="width:11mm; height:11mm;"><use href="#tile"/></svg>
+        <svg aria-hidden="true" style="width:6mm; height:6mm;"><use href="#tile"/></svg>
+        <svg aria-hidden="true" style="width:4.2mm; height:4.2mm;"><use href="#tile"/></svg>
       </div>
       <ul>
-        <li>48px and up: the full mark (A, orbit, dark star, photon).</li>
-        <li>32–48px: A, crown star and front orbit.</li>
-        <li>Under 32px (favicon): the amber A alone.</li>
+        <li>One mark at every size: the shapes are simple enough not to need a reduced version.</li>
+        <li>Wordmark: at least 14 px tall on screen, 6 mm in print.</li>
+        <li>Under 24 px, use the tile, never the bare trident.</li>
       </ul>
     </div>
     <div>
       <h2>Clear space</h2>
-      <p class="muted" style="font-size:9.5pt;">Keep empty space equal to the star's height on every side of the icon, and half the icon's width between the icon and the name.</p>
+      <p class="muted" style="font-size:9.5pt;">Keep empty space equal to the spine's width × 2 (26 units) around the mark, and the height of one arm between the mark and the wordmark.</p>
       <h2 style="margin-top:5mm;">Don't</h2>
-      <div class="rule"><span class="no">✕</span><span>Rotate, stretch or outline the logo.</span></div>
-      <div class="rule"><span class="no">✕</span><span>Recolor the A or swap the golds for flat yellow.</span></div>
-      <div class="rule"><span class="no">✕</span><span>Add glows, drop shadows or busy photo backgrounds.</span></div>
-      <div class="rule"><span class="no">✕</span><span>Place it on turquoise or amber fills.</span></div>
+      <div class="rule"><span class="no">✕</span><span>Rotate the trident to point up or down; it always points right, forward.</span></div>
+      <div class="rule"><span class="no">✕</span><span>Recolor the shaft, or make the arms gold too.</span></div>
+      <div class="rule"><span class="no">✕</span><span>Add gradients, glows, outlines or drop shadows.</span></div>
+      <div class="rule"><span class="no">✕</span><span>Set the wordmark in lowercase or without its wide tracking.</span></div>
     </div>
   </div>
-  <div class="foot"><span>Aetherium · Brand guidelines</span><span>04</span></div>
+  <div class="foot"><span>Ethryon · Brand guidelines</span><span>04</span></div>
 </section>
 
 <!-- 5 · COLOR -->
 <section class="page">
   <span class="eyebrow">04 · Color</span>
-  <h1>Night blues, aether and aged gold</h1>
-  <p class="muted">Blues are the ground, turquoise does the work, gold is the light. Use gold sparingly: one gold moment per screen or page.</p>
-  <h2 style="margin-top:4mm;">Brand blues</h2>
-  <div class="grid3" style="grid-template-columns: repeat(5, minmax(0,1fr)); gap:3mm;">
-    <div class="swatch"><div class="chip" style="background:#070e22;"></div><div class="meta"><b>Abyss</b><code>#070E22 · 7 14 34</code></div></div>
-    <div class="swatch"><div class="chip" style="background:#0e1b3d;"></div><div class="meta"><b>Void</b><code>#0E1B3D · 14 27 61</code></div></div>
-    <div class="swatch"><div class="chip" style="background:#1f6f7c;"></div><div class="meta"><b>Aether strong</b><code>#1F6F7C · 31 111 124</code></div></div>
-    <div class="swatch"><div class="chip" style="background:#2f8f9d;"></div><div class="meta"><b>Aether</b><code>#2F8F9D · 47 143 157</code></div></div>
-    <div class="swatch"><div class="chip" style="background:#9fe3ec;"></div><div class="meta"><b>Starlight</b><code>#9FE3EC · 159 227 236</code></div></div>
+  <h1>Deep-sea blues and gold</h1>
+  <p class="muted">Blues are the ground, Marea does the work, gold is the heading. Use gold sparingly: one gold moment per screen or page.</p>
+  <h2 style="margin-top:3mm;">Core palette</h2>
+  <div class="grid3" style="grid-template-columns: repeat(3, minmax(0,1fr)); gap:3mm;">
+    <div class="swatch"><div class="chip" style="background:#081b2e; height:17mm;"></div><div class="meta"><b>Abisal</b><code>#081B2E · 8 27 46</code><br>Primary · dark grounds</div></div>
+    <div class="swatch"><div class="chip" style="background:#1c5d6e; height:17mm;"></div><div class="meta"><b>Marea</b><code>#1C5D6E · 28 93 110</code><br>Actions, links, active states</div></div>
+    <div class="swatch"><div class="chip" style="background:#c9a55c; height:17mm;"></div><div class="meta"><b>Oro</b><code>#C9A55C · 201 165 92</code><br>The shaft, accents on dark</div></div>
+    <div class="swatch"><div class="chip" style="background:#8c6b2a; height:17mm;"></div><div class="meta"><b>Bronce</b><code>#8C6B2A · 140 107 42</code><br>Gold on light backgrounds</div></div>
+    <div class="swatch"><div class="chip" style="background:#e8eef0; height:17mm;"></div><div class="meta"><b>Espuma</b><code>#E8EEF0 · 232 238 240</code><br>Text and marks on dark</div></div>
+    <div class="swatch"><div class="chip" style="background:#0f1a2a; height:17mm;"></div><div class="meta"><b>Tinta</b><code>#0F1A2A · 15 26 42</code><br>Body text</div></div>
   </div>
-  <h2 style="margin-top:6mm;">The golds</h2>
-  <div class="grid3" style="grid-template-columns: repeat(5, minmax(0,1fr)); gap:3mm;">
-    <div class="swatch"><div class="chip" style="background:var(--amber-grad);"></div><div class="meta"><b>Amber A</b><code>gradient · monogram A</code></div></div>
-    <div class="swatch"><div class="chip" style="background:#ff9900;"></div><div class="meta"><b>Amber</b><code>#FF9900 · 255 153 0</code></div></div>
-    <div class="swatch"><div class="chip" style="background:#c46f16;"></div><div class="meta"><b>Bronze</b><code>#C46F16 · 196 111 22</code></div></div>
-    <div class="swatch"><div class="chip" style="background:var(--old-grad);"></div><div class="meta"><b>Aged gold</b><code>gradient · “etherium”</code></div></div>
-    <div class="swatch"><div class="chip" style="background:#e3a93b;"></div><div class="meta"><b>Lumen</b><code>#E3A93B · UI highlight</code></div></div>
-  </div>
-  <h2 style="margin-top:6mm;">Neutrals and states</h2>
+  <h2 style="margin-top:6mm;">Supporting tones and states</h2>
   <div class="grid3" style="grid-template-columns: repeat(6, minmax(0,1fr)); gap:3mm;">
-    <div class="swatch"><div class="chip" style="background:#f4f6f8; height:14mm;"></div><div class="meta"><b>Surface</b><code>#F4F6F8</code></div></div>
-    <div class="swatch"><div class="chip" style="background:#d9e0e7; height:14mm;"></div><div class="meta"><b>Line</b><code>#D9E0E7</code></div></div>
-    <div class="swatch"><div class="chip" style="background:#0f1a2a; height:14mm;"></div><div class="meta"><b>Ink</b><code>#0F1A2A</code></div></div>
+    <div class="swatch"><div class="chip" style="background:#050f1c; height:14mm;"></div><div class="meta"><b>Abyss</b><code>#050F1C</code></div></div>
+    <div class="swatch"><div class="chip" style="background:#dcebee; height:14mm;"></div><div class="meta"><b>Marea soft</b><code>#DCEBEE</code></div></div>
+    <div class="swatch"><div class="chip" style="background:#f1f5f6; height:14mm;"></div><div class="meta"><b>Surface</b><code>#F1F5F6</code></div></div>
     <div class="swatch"><div class="chip" style="background:#23824f; height:14mm;"></div><div class="meta"><b>Success</b><code>#23824F</code></div></div>
     <div class="swatch"><div class="chip" style="background:#a86400; height:14mm;"></div><div class="meta"><b>Warning</b><code>#A86400</code></div></div>
     <div class="swatch"><div class="chip" style="background:#c4372f; height:14mm;"></div><div class="meta"><b>Danger</b><code>#C4372F</code></div></div>
   </div>
+  <h2 style="margin-top:6mm;">Dark mode</h2>
+  <div class="grid3" style="grid-template-columns: repeat(4, minmax(0,1fr)); gap:3mm;">
+    <div class="swatch"><div class="chip" style="background:#06121e; height:12mm;"></div><div class="meta"><b>Background</b><code>#06121E</code></div></div>
+    <div class="swatch"><div class="chip" style="background:#0d1d2c; height:12mm;"></div><div class="meta"><b>Surface</b><code>#0D1D2C</code></div></div>
+    <div class="swatch"><div class="chip" style="background:#7fb3bf; height:12mm;"></div><div class="meta"><b>Marea light</b><code>#7FB3BF</code></div></div>
+    <div class="swatch"><div class="chip" style="background:#d9bb7a; height:12mm;"></div><div class="meta"><b>Oro light</b><code>#D9BB7A</code></div></div>
+  </div>
   <h2 style="margin-top:6mm;">Rules</h2>
   <div class="grid2">
     <div>
-      <div class="rule"><span class="yes">✓</span><span>Text on blue is Starlight or near-white (#E8EEF4).</span></div>
-      <div class="rule"><span class="yes">✓</span><span>Buttons and links use Aether strong; white text on it passes contrast.</span></div>
+      <div class="rule"><span class="yes">✓</span><span>Text on Abisal is Espuma. Buttons and links use Marea; white text on it passes contrast.</span></div>
+      <div class="rule"><span class="yes">✓</span><span>On white, gold becomes Bronce.</span></div>
     </div>
     <div>
-      <div class="rule"><span class="no">✕</span><span>Never set body text in amber, gold or Aether on white.</span></div>
-      <div class="rule"><span class="no">✕</span><span>Warning is not decoration: it always comes with an icon or a word.</span></div>
+      <div class="rule"><span class="no">✕</span><span>Never set body text in gold, or Oro on white.</span></div>
+      <div class="rule"><span class="no">✕</span><span>Status colors are not decoration: they always come with an icon or a word.</span></div>
     </div>
   </div>
-  <div class="foot"><span>Aetherium · Brand guidelines</span><span>05</span></div>
+  <div class="foot"><span>Ethryon · Brand guidelines</span><span>05</span></div>
 </section>
 
 <!-- 6 · TYPOGRAPHY -->
 <section class="page">
   <span class="eyebrow">05 · Typography</span>
-  <h1>Wide display, calm text, exact figures</h1>
+  <h1>Condensed caps, calm text, exact figures</h1>
   <p class="muted">Three families, all free on Google Fonts.</p>
   <div class="panel" style="margin-top:4mm;">
-    <span class="label">Display · Unbounded 500–700</span>
-    <div style="font-family:var(--display); font-weight:600; font-size:36pt; line-height:1.05; letter-spacing:-.02em; margin:3mm 0;">Where the work travels</div>
-    <p class="muted" style="font-size:9pt; margin:0;">The wordmark and one hero line per page. Never for labels or body text.</p>
+    <span class="label">Display · Barlow Condensed 500–700</span>
+    <div style="font-family:var(--display); font-weight:600; font-size:40pt; line-height:1; letter-spacing:.04em; text-transform:uppercase; margin:3mm 0;">Operational Impact Model</div>
+    <p class="muted" style="font-size:9pt; margin:0;">The wordmark, page titles and section heads. Always uppercase; the wordmark itself uses +14% tracking.</p>
   </div>
   <div class="grid2" style="margin-top:5mm;">
     <div class="panel">
       <span class="label">Text · Instrument Sans 400–600</span>
       <div style="font-size:15pt; font-weight:600; margin:3mm 0 2mm;">Board of Directors</div>
-      <div style="font-size:10.5pt; line-height:1.55;">Every relationship gets a dated next step. Instrument Sans carries the product, documents and email.</div>
+      <div style="font-size:10.5pt; line-height:1.55;">We don't outsource tasks. We improve your operation. Instrument Sans carries the product, documents and email.</div>
     </div>
     <div class="panel">
-      <span class="label">Utility · JetBrains Mono 500</span>
-      <div style="font-family:var(--mono); font-size:13pt; margin:3mm 0 2mm; letter-spacing:.04em;">R-2026-004 · QUORUM 4/4</div>
+      <span class="label">Data · JetBrains Mono 500</span>
+      <div style="font-family:var(--mono); font-size:13pt; margin:3mm 0 2mm; letter-spacing:.04em;">SLA 92.4% · R-2026-012</div>
       <div style="font-size:10.5pt; line-height:1.55;">IDs, resolution numbers, labels and figures that must line up.</div>
     </div>
   </div>
@@ -294,101 +282,107 @@
   <table>
     <thead><tr><th>Style</th><th>Family</th><th>Size / line</th><th>Use</th></tr></thead>
     <tbody>
-      <tr><td><b>display-xl</b></td><td>Unbounded 600</td><td>56 / 60 px</td><td>Wordmark, one hero line</td></tr>
-      <tr><td><b>display-l</b></td><td>Unbounded 500</td><td>36 / 42 px</td><td>Covers, marketing titles</td></tr>
+      <tr><td><b>display-xl</b></td><td>Barlow Condensed 600 · caps</td><td>60 / 60 px</td><td>Wordmark, one hero line</td></tr>
+      <tr><td><b>display-l</b></td><td>Barlow Condensed 600 · caps</td><td>40 / 44 px</td><td>Covers, marketing titles</td></tr>
       <tr><td><b>title</b></td><td>Instrument Sans 600</td><td>22 / 28 px</td><td>Page titles in the product</td></tr>
       <tr><td><b>heading</b></td><td>Instrument Sans 600</td><td>16 / 24 px</td><td>Card and section headings</td></tr>
       <tr><td><b>body</b></td><td>Instrument Sans 400</td><td>15 / 24 px</td><td>Running text, tables</td></tr>
       <tr><td><b>small</b></td><td>Instrument Sans 400</td><td>13 / 18 px</td><td>Metadata, help text</td></tr>
-      <tr><td><b>label</b></td><td>JetBrains Mono 500</td><td>12 / 16 px · +6%</td><td>Uppercase labels, IDs</td></tr>
+      <tr><td><b>label</b></td><td>JetBrains Mono 500</td><td>12 / 16 px · +6%</td><td>Uppercase labels, IDs, figures</td></tr>
     </tbody>
   </table>
-  <div class="foot"><span>Aetherium · Brand guidelines</span><span>06</span></div>
+  <div class="foot"><span>Ethryon · Brand guidelines</span><span>06</span></div>
 </section>
 
 <!-- 7 · INTERFACE -->
 <section class="page">
   <span class="eyebrow">06 · Interface</span>
   <h1>How the brand looks in the product</h1>
-  <p class="muted">The Aetherium CRM &amp; Board app is the reference implementation of these rules.</p>
+  <p class="muted">The Ethryon CRM &amp; Board app is the reference implementation of these rules (tokens in css/app.css).</p>
   <h2 style="margin-top:4mm;">Buttons</h2>
   <div class="panel" style="display:flex; flex-wrap:wrap; gap:4mm; align-items:center;">
-    <span class="btn" style="background:linear-gradient(180deg,#3f8692 0%,#1f6f7c 55%); border-color:#1f6f7c; color:#fff;">+ New contact</span>
-    <span class="btn" style="background:#0e1b3d; border-color:#9a5a18; color:#ffc266;">+ New</span>
-    <span class="btn" style="background:#fff; border-color:#c4cfda; color:#0f1a2a;">Export CSV</span>
+    <span class="btn" style="background:#1c5d6e; border-color:#1c5d6e; color:#fff;">+ New contact</span>
+    <span class="btn" style="background:#081b2e; border-color:#8c6b2a; color:#e3cb93;">+ New</span>
+    <span class="btn" style="background:#fff; border-color:#c4d2d8; color:#0f1a2a;">Export CSV</span>
     <span class="btn" style="background:#c4372f; border-color:#c4372f; color:#fff;">Delete</span>
     <span class="btn" style="background:transparent; border-color:transparent; color:#c4372f;">Remove</span>
   </div>
   <div class="grid2" style="margin-top:3mm;">
-    <div class="rule"><span class="yes">✓</span><span><b>Primary</b>: Aether strong with a soft top light, for the main action of a page.</span></div>
-    <div class="rule"><span class="yes">✓</span><span><b>Brand</b>: void with an amber edge. Only one per screen (“+ New”).</span></div>
+    <div class="rule"><span class="yes">✓</span><span><b>Primary</b>: Marea, for the main action of a page.</span></div>
+    <div class="rule"><span class="yes">✓</span><span><b>Brand</b>: Abisal with a gold edge. Only one per screen (“+ New”).</span></div>
   </div>
   <h2 style="margin-top:6mm;">Navigation and badges</h2>
   <div class="grid2">
     <div class="panel" style="display:flex; flex-direction:column; gap:2mm;">
-      <div style="display:flex; align-items:center; gap:3mm; padding:2mm 3mm; border-radius:2mm; background:#ddf0f2; color:#175a65; font-weight:600; font-size:10pt;">◉ Board of Directors</div>
+      <div style="display:flex; align-items:center; gap:3mm; padding:2mm 3mm; border-radius:2mm; background:#dcebee; color:#154956; font-weight:600; font-size:10pt;">◉ Board of Directors</div>
       <div style="display:flex; align-items:center; gap:3mm; padding:2mm 3mm; color:#3c4a5c; font-size:10pt;">○ Contacts</div>
       <div style="display:flex; align-items:center; gap:3mm; padding:2mm 3mm; color:#3c4a5c; font-size:10pt;">○ Pipeline</div>
     </div>
     <div class="panel" style="display:flex; flex-wrap:wrap; gap:2.5mm; align-content:flex-start;">
-      <span style="font-size:8.5pt; font-weight:600; padding:1.2mm 3mm; border-radius:99px; background:#e0eff1; color:#175a65;">Board Member</span>
+      <span style="font-size:8.5pt; font-weight:600; padding:1.2mm 3mm; border-radius:99px; background:#dcebee; color:#154956;">Board Member</span>
       <span style="font-size:8.5pt; font-weight:600; padding:1.2mm 3mm; border-radius:99px; background:#e3f2e9; color:#1b6b41;">Client</span>
       <span style="font-size:8.5pt; font-weight:600; padding:1.2mm 3mm; border-radius:99px; background:#e4ebfa; color:#2a52b0;">Prospect</span>
       <span style="font-size:8.5pt; font-weight:600; padding:1.2mm 3mm; border-radius:99px; background:#fbe8e7; color:#a52d26;">Overdue</span>
-      <span style="font-size:8.5pt; font-weight:700; padding:1.2mm 3mm; border-radius:99px; background:var(--amber-grad); color:#070e22;">Demo</span>
+      <span style="font-size:8.5pt; font-weight:700; padding:1.2mm 3mm; border-radius:99px; background:#c9a55c; color:#081b2e;">Demo</span>
     </div>
   </div>
-  <h2 style="margin-top:6mm;">Principles</h2>
-  <ul>
-    <li><b>One light per view.</b> If two things glow, neither does.</li>
+  <h2 style="margin-top:6mm;">Charts and reports</h2>
+  <div class="panel" style="display:grid; grid-template-columns: 34mm minmax(0,1fr); gap:6mm; align-items:center;">
+    <div><span class="label">Service level</span><div style="font-family:var(--mono); font-size:20pt; font-weight:500; margin-top:1mm;">92.4%</div><span class="muted" style="font-size:8.5pt;">Target 90%</span></div>
+    <svg aria-hidden="true" viewBox="0 0 200 50" style="width:100%; height:24mm;">
+      <path d="M0 18 H200" stroke="#c9a55c" stroke-width=".8" stroke-dasharray="3 2"/>
+      <g fill="#1c5d6e"><rect x="6" y="22" width="20" height="28" rx="2"/><rect x="38" y="16" width="20" height="34" rx="2"/><rect x="70" y="19" width="20" height="31" rx="2"/><rect x="102" y="10" width="20" height="40" rx="2"/><rect x="134" y="14" width="20" height="36" rx="2"/></g>
+      <rect x="166" y="12" width="20" height="38" rx="2" fill="#081b2e"/>
+    </svg>
+  </div>
+  <ul style="margin-top:3mm;">
+    <li><b>One light per view.</b> Gold marks the target or the key figure, never a whole series.</li>
     <li><b>Borders over shadows.</b> Hairlines separate; shadows only for menus, dialogs and toasts.</li>
-    <li><b>Both themes are first-class.</b> Dark mode lifts the blues and brightens the golds; never just inverts.</li>
-    <li><b>Motion is slow and linear</b>, like light crossing a distance. No bounces.</li>
+    <li><b>Both themes are first-class.</b> Dark mode lifts Marea and softens the gold; it never just inverts.</li>
+    <li><b>Motion is short and straight</b>, in the direction of the shaft. No bounces.</li>
   </ul>
-  <div class="foot"><span>Aetherium · Brand guidelines</span><span>07</span></div>
+  <div class="foot"><span>Ethryon · Brand guidelines</span><span>07</span></div>
 </section>
 
 <!-- 8 · APPLICATIONS -->
 <section class="page dark">
   <span class="eyebrow">07 · Applications</span>
-  <h1 style="color:#f4f7fa;">In the world</h1>
+  <h1>In the world</h1>
   <div class="grid2" style="margin-top:4mm; align-items:start;">
-    <div style="aspect-ratio:1; border-radius:3mm; background:#070e22; border:1px solid #1b2a52; position:relative; overflow:hidden; padding:6mm; display:flex; flex-direction:column; justify-content:space-between;">
-      <svg aria-hidden="true" viewBox="0 0 100 100" style="position:absolute; inset:0; width:100%; height:100%;">
-        <circle cx="0" cy="100" r="28" fill="none" stroke="#2f8f9d" stroke-width=".3" opacity=".9"></circle>
-        <circle cx="0" cy="100" r="43" fill="none" stroke="#2f8f9d" stroke-width=".3" opacity=".6"></circle>
-        <circle cx="0" cy="100" r="58" fill="none" stroke="#2f8f9d" stroke-width=".3" opacity=".4"></circle>
-        <circle cx="0" cy="100" r="73" fill="none" stroke="#2f8f9d" stroke-width=".3" opacity=".22"></circle>
-        <circle cx="41" cy="59" r="2" fill="#ff9900"></circle>
+    <div style="aspect-ratio:1; border-radius:3mm; background:#050f1c; border:1px solid #16324a; position:relative; overflow:hidden; padding:6mm; display:flex; flex-direction:column; justify-content:space-between;">
+      <svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none" style="position:absolute; inset:0; width:100%; height:100%;">
+        <g stroke="#1c5d6e" stroke-width=".35"><path d="M0 34 H100" opacity=".9"/><path d="M0 40 H100" opacity=".6"/><path d="M0 46 H100" opacity=".4"/><path d="M0 52 H100" opacity=".25"/></g>
+        <path d="M0 28 H84" stroke="#c9a55c" stroke-width=".9"/>
       </svg>
       <div style="position:relative; display:flex; justify-content:space-between; align-items:center;">
-        <span style="font-family:var(--display); font-weight:600; font-size:11pt;"><span class="gold-a">A</span><span class="gold-rest">etherium</span></span>
-        <span style="font-family:var(--mono); font-size:6.5pt; letter-spacing:.1em; background:#ff9900; color:#070e22; border-radius:99px; padding:1mm 2.5mm;">NOW LIVE</span>
+        <span class="lock" style="gap:2mm;"><svg aria-hidden="true" style="width:6mm; height:6mm;"><use href="#mark-dark"/></svg><span class="wm" style="font-size:11pt;">Ethryon</span></span>
+        <span style="font-family:var(--mono); font-size:6.5pt; letter-spacing:.1em; background:#c9a55c; color:#081b2e; border-radius:99px; padding:1mm 2.5mm;">NOW HIRING</span>
       </div>
-      <div style="position:relative; text-align:right; font-family:var(--display); font-weight:500; font-size:15pt; line-height:1.05; letter-spacing:-.02em; color:#f4f7fa;">Your work travels.<br>We are the channel.</div>
+      <div style="position:relative; font-family:var(--display); font-weight:600; font-size:19pt; line-height:1; letter-spacing:.02em; text-transform:uppercase; color:#e8eef0;">We don't outsource tasks.<br><span style="color:#e3cb93;">We improve your operation.</span></div>
     </div>
     <div style="display:flex; flex-direction:column; gap:5mm;">
-      <div class="panel dark" style="background:#0e1b3d;">
+      <div class="panel dark" style="background:#0d2438;">
         <span class="label">Social post · 1080 × 1080</span>
-        <p class="muted" style="font-size:9pt; margin-top:2mm;">Abyss ground, orbits rising from a corner, one amber photon, the headline in Unbounded aligned right.</p>
+        <p class="muted" style="font-size:9pt; margin-top:2mm;">Abyss ground, horizontal currents in Marea, one gold line pointing right, the headline in Barlow Condensed caps.</p>
       </div>
-      <div class="panel dark" style="background:#0e1b3d; display:flex; gap:4mm; align-items:center;">
-        <svg aria-hidden="true" viewBox="0 0 240 240" style="width:13mm; height:13mm; flex:none;"><defs><linearGradient id="f6" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9a5a18"></stop><stop offset=".35" stop-color="#ff9900"></stop><stop offset=".55" stop-color="#ffc266"></stop><stop offset="1" stop-color="#7a4512"></stop></linearGradient><clipPath id="f6C"><rect width="240" height="240" rx="54"></rect></clipPath></defs><rect width="240" height="240" rx="54" fill="#070e22"></rect><g clip-path="url(#f6C)"><path d="M120 120 L120 14 L106 106 Z M120 120 L226 120 L134 106 Z M120 120 L120 226 L106 134 Z M120 120 L14 120 L106 134 Z" fill="#22345a"></path><path d="M120 120 L120 14 L134 106 Z M120 120 L226 120 L134 134 Z M120 120 L120 226 L134 134 Z M120 120 L14 120 L106 106 Z" fill="#16264d"></path><path d="M24.9 173.7 A98 26 -14 0 1 215.1 126.3" fill="none" stroke="#4fb8c6" stroke-width="6" opacity=".4"></path><path d="M120 40 L188 206 L162 206 L120 98 L78 206 L52 206 Z" fill="url(#f6)"></path><circle cx="120" cy="40" r="14" fill="#070e22"></circle><path d="M120 12 Q122.4 37.6 140 40 Q122.4 42.4 120 68 Q117.6 42.4 100 40 Q117.6 37.6 120 12 Z" fill="#ffffff"></path><path d="M215.1 126.3 A98 26 -14 0 1 24.9 173.7" fill="none" stroke="#6ccad6" stroke-width="10" stroke-linecap="round"></path><circle cx="40.8" cy="183.1" r="9" fill="#ff9900"></circle></g></svg>
-        <div><span class="label">Profile picture</span><p class="muted" style="font-size:9pt; margin:1mm 0 0;">The monogram in a circle on abyss for LinkedIn, WhatsApp and email.</p></div>
+      <div class="panel dark" style="background:#0d2438; display:flex; gap:4mm; align-items:center;">
+        <svg aria-hidden="true" style="width:13mm; height:13mm; flex:none; border-radius:50%;"><use href="#tile"/></svg>
+        <div><span class="label">Profile picture</span><p class="muted" style="font-size:9pt; margin:1mm 0 0;">The app icon tile, cropped to a circle, for LinkedIn, WhatsApp and email.</p></div>
       </div>
-      <div class="panel dark" style="background:#0e1b3d;">
+      <div class="panel dark" style="background:#0d2438;">
         <span class="label">Email signature</span>
-        <div style="margin-top:3mm; font-size:9.5pt; line-height:1.5;"><b style="color:#f4f7fa;">[Name]</b> · [Role]<br><span style="font-family:var(--display); font-weight:600;"><span class="gold-a">A</span><span class="gold-rest">etherium</span></span> <span class="muted">· The invisible channel where work travels</span></div>
+        <div style="margin-top:3mm; font-size:9.5pt; line-height:1.55;"><b style="color:#f4f7fa;">[Full Name]</b><br><span class="muted">[Title] ·</span> <span class="wm" style="font-size:10pt; color:#e3cb93;">Ethryon</span><br><span class="muted">[+1 (000) 000-0000] · name@ethryon.com</span><br><span class="muted" style="font-style:italic;">We don't outsource tasks. We improve your operation.</span></div>
       </div>
     </div>
   </div>
-  <h2 style="margin-top:8mm; color:#f4f7fa;">Where to find everything</h2>
-  <ul style="color:#c9d3df;">
+  <h2 style="margin-top:8mm;">Where to find everything</h2>
+  <ul style="color:#c3d0d8;">
     <li>App (team): stick474-arch.github.io/first-way-health-crm</li>
     <li>Demo: stick474-arch.github.io/first-way-health-crm/demo</li>
-    <li>Design system and brand canvas: in Claude Design (ask Felipe for access).</li>
+    <li>Brand presentation (directions A–D) and the partners' vote: in Claude Design (ask Felipe for access).</li>
+    <li>The name Ethryon is still pending registry checks (RUES, SIC class 35, USPTO, .com). Confirm before printing.</li>
   </ul>
-  <div class="foot"><span>Aetherium · Brand guidelines v1</span><span>08</span></div>
+  <div class="foot"><span>Ethryon · Brand guidelines v2</span><span>08</span></div>
 </section>
 
 </body>

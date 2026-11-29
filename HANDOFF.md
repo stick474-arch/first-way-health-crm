@@ -1,6 +1,6 @@
 # Handoff · status and pending work
 
-Last updated: **November 28, 2026**. Read together with [CLAUDE.md](CLAUDE.md). When something here changes, update this file in the same commit.
+Last updated: **November 29, 2026**. Read together with [CLAUDE.md](CLAUDE.md). When something here changes, update this file in the same commit.
 
 ## How to resume in a new session
 
@@ -54,7 +54,8 @@ Last updated: **November 28, 2026**. Read together with [CLAUDE.md](CLAUDE.md). 
    - **Presentation:** Claude Design, https://claude.ai/artifact/HjjrV8DAwUVkqZG11PVcCQ. Version 23: 21 slides with the orbit A and the trident D, and a 4-column comparison.
    - **Vote:** https://claude.ai/artifact/Uyjw9h4oLri59wazJyXm5B. Each partner scores the 4 designs from 1 to 5 on the 6 criteria of the comparison slide and sends the vote. The highest total wins; on a tie, the favourite of more partners wins. Votes save only for people with **edit** access, so Felipe shares it from Share with edit rights.
    - **Chosen (Nov 28, 2026): D · Tridente.** The app is rebranded: name Ethryon, trident mark (sidebar, sign-in, favicon, Main company logo), Tridente colors in light and dark mode, Barlow Condensed wordmark. Old names in saved settings (Aetherium, First Way Health) migrate to Ethryon on load.
-   - Still pending: redo the brand guide in `brand/` (it is still Aetherium), and the name checks above.
+   - Brand guide redone for Ethryon · Tridente (Nov 29, 2026): `brand/brand-guidelines.html` and `brand/Ethryon-Brand-Guidelines.pdf`.
+   - Still pending: the name checks above.
 2. **Supabase upgrades.** Confirm with Felipe which scripts he has run, in this order: `schema.sql` (done), `chat.sql`, `upgrade-01.sql`, `upgrade-02.sql`, `upgrade-03.sql`. Without them:
    - Projects, finance, custom channels, threads and reactions don't sync.
    - Notes stay in each browser.
